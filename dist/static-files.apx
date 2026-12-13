@@ -1,0 +1,23 @@
+file "css/pinpoint.css" (
+    mimeType: text/css
+)
+
+file "css/pinpoint.min.css" (
+    mimeType: text/css
+)
+
+file "js/pinpoint.js" (
+    mimeType: application/javascript
+)
+
+file "js/pinpoint.min.js" (
+    mimeType: application/javascript
+)
+
+file "pdfjs/pdf.min.mjs" (
+    mimeType: text/javascript
+)
+
+file "pdfjs/pdf.worker.min.mjs" (
+    mimeType: text/javascript
+)

@@ -1,0 +1,47 @@
+attributeGroup pptFile (
+    name: Plan
+    sequence: 1
+    advanced {
+        staticId: pptFile
+    }
+)
+
+attributeGroup pptColumns (
+    name: Columns
+    sequence: 5
+    advanced {
+        staticId: pptColumns
+    }
+)
+
+attributeGroup pptStatus (
+    name: Status
+    sequence: 10
+    advanced {
+        staticId: pptStatus
+    }
+)
+
+attributeGroup pptBehavior (
+    name: Behavior
+    sequence: 20
+    advanced {
+        staticId: pptBehavior
+    }
+)
+
+attributeGroup pptEditing (
+    name: Editing
+    sequence: 30
+    advanced {
+        staticId: pptEditing
+    }
+)
+
+attributeGroup pptAppearance (
+    name: Appearance
+    sequence: 40
+    advanced {
+        staticId: pptAppearance
+    }
+)

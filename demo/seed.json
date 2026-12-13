@@ -1,0 +1,2894 @@
+{
+ "areas": [
+  {
+   "key": 1,
+   "file": "CAR",
+   "code": "HOOD",
+   "label": "Hood",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      68.333333,
+      26.5625
+     ],
+     [
+      86.666667,
+      73.4375
+     ]
+    ]
+   },
+   "x": 77.5,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 2,
+   "file": "CAR",
+   "code": "WINDSHIELD",
+   "label": "Windshield",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      60,
+      30.625
+     ],
+     [
+      68.333333,
+      26.875
+     ],
+     [
+      68.333333,
+      73.125
+     ],
+     [
+      60,
+      69.375
+     ]
+    ]
+   },
+   "x": 64.166667,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 3,
+   "file": "CAR",
+   "code": "ROOF",
+   "label": "Roof",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      37.5,
+      31.25
+     ],
+     [
+      60,
+      68.75
+     ]
+    ]
+   },
+   "x": 48.75,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 4,
+   "file": "CAR",
+   "code": "REAR_WINDOW",
+   "label": "Rear window",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      30,
+      28.125
+     ],
+     [
+      37.5,
+      31.5625
+     ],
+     [
+      37.5,
+      68.4375
+     ],
+     [
+      30,
+      71.875
+     ]
+    ]
+   },
+   "x": 33.75,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 5,
+   "file": "CAR",
+   "code": "TRUNK",
+   "label": "Trunk",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      13.333333,
+      26.5625
+     ],
+     [
+      30,
+      73.4375
+     ]
+    ]
+   },
+   "x": 21.666667,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 6,
+   "file": "CAR",
+   "code": "FRONT_BUMPER",
+   "label": "Front bumper",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      86.666667,
+      23.4375
+     ],
+     [
+      88.333333,
+      25
+     ],
+     [
+      90.666667,
+      39.0625
+     ],
+     [
+      90.666667,
+      60.9375
+     ],
+     [
+      88.333333,
+      75
+     ],
+     [
+      86.666667,
+      76.5625
+     ]
+    ]
+   },
+   "x": 88.666667,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 7,
+   "file": "CAR",
+   "code": "REAR_BUMPER",
+   "label": "Rear bumper",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      13.333333,
+      23.4375
+     ],
+     [
+      11.666667,
+      25
+     ],
+     [
+      9.166667,
+      39.0625
+     ],
+     [
+      9.166667,
+      60.9375
+     ],
+     [
+      11.666667,
+      75
+     ],
+     [
+      13.333333,
+      76.5625
+     ]
+    ]
+   },
+   "x": 11.25,
+   "y": 50,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 8,
+   "file": "CAR",
+   "code": "DOOR_FL",
+   "label": "Front-left door",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      46.666667,
+      17.1875
+     ],
+     [
+      63.333333,
+      30.625
+     ]
+    ]
+   },
+   "x": 55,
+   "y": 23.90625,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 9,
+   "file": "CAR",
+   "code": "DOOR_FL_HANDLE",
+   "label": "Door handle",
+   "parent": 8,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      47.833333,
+      20.625
+     ],
+     [
+      51.666667,
+      24.375
+     ]
+    ]
+   },
+   "x": 49.75,
+   "y": 22.5,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 10,
+   "file": "CAR",
+   "code": "MIRROR_L",
+   "label": "Left mirror",
+   "parent": 8,
+   "shape": {
+    "type": "ellipse",
+    "points": [
+     [
+      61.166667,
+      12.1875
+     ],
+     [
+      65.166667,
+      17.5
+     ]
+    ]
+   },
+   "x": 63.166667,
+   "y": 14.84375,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 11,
+   "file": "CAR",
+   "code": "DOOR_RL",
+   "label": "Rear-left door",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      30.166667,
+      17.1875
+     ],
+     [
+      46.666667,
+      30.625
+     ]
+    ]
+   },
+   "x": 38.416667,
+   "y": 23.90625,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 12,
+   "file": "CAR",
+   "code": "DOOR_RL_HANDLE",
+   "label": "Door handle",
+   "parent": 11,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      31.5,
+      20.625
+     ],
+     [
+      35.333333,
+      24.375
+     ]
+    ]
+   },
+   "x": 33.416667,
+   "y": 22.5,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 13,
+   "file": "CAR",
+   "code": "DOOR_FR",
+   "label": "Front-right door",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      46.666667,
+      69.375
+     ],
+     [
+      63.333333,
+      82.8125
+     ]
+    ]
+   },
+   "x": 55,
+   "y": 76.09375,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 14,
+   "file": "CAR",
+   "code": "DOOR_FR_HANDLE",
+   "label": "Door handle",
+   "parent": 13,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      47.833333,
+      75.625
+     ],
+     [
+      51.666667,
+      79.375
+     ]
+    ]
+   },
+   "x": 49.75,
+   "y": 77.5,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 15,
+   "file": "CAR",
+   "code": "MIRROR_R",
+   "label": "Right mirror",
+   "parent": 13,
+   "shape": {
+    "type": "ellipse",
+    "points": [
+     [
+      61.166667,
+      82.5
+     ],
+     [
+      65.166667,
+      87.8125
+     ]
+    ]
+   },
+   "x": 63.166667,
+   "y": 85.15625,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 16,
+   "file": "CAR",
+   "code": "DOOR_RR",
+   "label": "Rear-right door",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      30.166667,
+      69.375
+     ],
+     [
+      46.666667,
+      82.8125
+     ]
+    ]
+   },
+   "x": 38.416667,
+   "y": 76.09375,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 17,
+   "file": "CAR",
+   "code": "DOOR_RR_HANDLE",
+   "label": "Door handle",
+   "parent": 16,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      31.5,
+      75.625
+     ],
+     [
+      35.333333,
+      79.375
+     ]
+    ]
+   },
+   "x": 33.416667,
+   "y": 77.5,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 18,
+   "file": "CAR",
+   "code": "WHEEL_FL",
+   "label": "Front-left wheel",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      70.166667,
+      13.125
+     ],
+     [
+      80,
+      16.875
+     ]
+    ]
+   },
+   "x": 75.083333,
+   "y": 15,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 19,
+   "file": "CAR",
+   "code": "WHEEL_FR",
+   "label": "Front-right wheel",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      70.166667,
+      83.125
+     ],
+     [
+      80,
+      86.875
+     ]
+    ]
+   },
+   "x": 75.083333,
+   "y": 85,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 20,
+   "file": "CAR",
+   "code": "WHEEL_RL",
+   "label": "Rear-left wheel",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      19.166667,
+      13.125
+     ],
+     [
+      29,
+      16.875
+     ]
+    ]
+   },
+   "x": 24.083333,
+   "y": 15,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 21,
+   "file": "CAR",
+   "code": "WHEEL_RR",
+   "label": "Rear-right wheel",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      19.166667,
+      83.125
+     ],
+     [
+      29,
+      86.875
+     ]
+    ]
+   },
+   "x": 24.083333,
+   "y": 85,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 22,
+   "file": "SITE",
+   "code": "A-101",
+   "label": "Unit A-101",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      11.214286,
+      17.111111
+     ]
+    ]
+   },
+   "x": 11.214286,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 23,
+   "file": "SITE",
+   "code": "A-102",
+   "label": "Unit A-102",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      17.071429,
+      17.111111
+     ]
+    ]
+   },
+   "x": 17.071429,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 24,
+   "file": "SITE",
+   "code": "A-103",
+   "label": "Unit A-103",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      22.928571,
+      17.111111
+     ]
+    ]
+   },
+   "x": 22.928571,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 25,
+   "file": "SITE",
+   "code": "A-104",
+   "label": "Unit A-104",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      28.785714,
+      17.111111
+     ]
+    ]
+   },
+   "x": 28.785714,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 26,
+   "file": "SITE",
+   "code": "A-105",
+   "label": "Unit A-105",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      34.642857,
+      17.111111
+     ]
+    ]
+   },
+   "x": 34.642857,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 27,
+   "file": "SITE",
+   "code": "A-106",
+   "label": "Unit A-106",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      40.5,
+      17.111111
+     ]
+    ]
+   },
+   "x": 40.5,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 28,
+   "file": "SITE",
+   "code": "A-201",
+   "label": "Unit A-201",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      11.214286,
+      27.333333
+     ]
+    ]
+   },
+   "x": 11.214286,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 29,
+   "file": "SITE",
+   "code": "A-202",
+   "label": "Unit A-202",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      17.071429,
+      27.333333
+     ]
+    ]
+   },
+   "x": 17.071429,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 30,
+   "file": "SITE",
+   "code": "A-203",
+   "label": "Unit A-203",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      22.928571,
+      27.333333
+     ]
+    ]
+   },
+   "x": 22.928571,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 31,
+   "file": "SITE",
+   "code": "A-204",
+   "label": "Unit A-204",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      28.785714,
+      27.333333
+     ]
+    ]
+   },
+   "x": 28.785714,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 32,
+   "file": "SITE",
+   "code": "A-205",
+   "label": "Unit A-205",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      34.642857,
+      27.333333
+     ]
+    ]
+   },
+   "x": 34.642857,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 33,
+   "file": "SITE",
+   "code": "A-206",
+   "label": "Unit A-206",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      40.5,
+      27.333333
+     ]
+    ]
+   },
+   "x": 40.5,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 34,
+   "file": "SITE",
+   "code": "B-101",
+   "label": "Unit B-101",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      58.357143,
+      17.111111
+     ]
+    ]
+   },
+   "x": 58.357143,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 35,
+   "file": "SITE",
+   "code": "B-102",
+   "label": "Unit B-102",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      64.214286,
+      17.111111
+     ]
+    ]
+   },
+   "x": 64.214286,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 36,
+   "file": "SITE",
+   "code": "B-103",
+   "label": "Unit B-103",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      70.071429,
+      17.111111
+     ]
+    ]
+   },
+   "x": 70.071429,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 37,
+   "file": "SITE",
+   "code": "B-104",
+   "label": "Unit B-104",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      75.928571,
+      17.111111
+     ]
+    ]
+   },
+   "x": 75.928571,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 38,
+   "file": "SITE",
+   "code": "B-105",
+   "label": "Unit B-105",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      81.785714,
+      17.111111
+     ]
+    ]
+   },
+   "x": 81.785714,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 39,
+   "file": "SITE",
+   "code": "B-106",
+   "label": "Unit B-106",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      87.642857,
+      17.111111
+     ]
+    ]
+   },
+   "x": 87.642857,
+   "y": 17.111111,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 40,
+   "file": "SITE",
+   "code": "B-201",
+   "label": "Unit B-201",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      58.357143,
+      27.333333
+     ]
+    ]
+   },
+   "x": 58.357143,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 41,
+   "file": "SITE",
+   "code": "B-202",
+   "label": "Unit B-202",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      64.214286,
+      27.333333
+     ]
+    ]
+   },
+   "x": 64.214286,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 42,
+   "file": "SITE",
+   "code": "B-203",
+   "label": "Unit B-203",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      70.071429,
+      27.333333
+     ]
+    ]
+   },
+   "x": 70.071429,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 43,
+   "file": "SITE",
+   "code": "B-204",
+   "label": "Unit B-204",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      75.928571,
+      27.333333
+     ]
+    ]
+   },
+   "x": 75.928571,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 44,
+   "file": "SITE",
+   "code": "B-205",
+   "label": "Unit B-205",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      81.785714,
+      27.333333
+     ]
+    ]
+   },
+   "x": 81.785714,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 45,
+   "file": "SITE",
+   "code": "B-206",
+   "label": "Unit B-206",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      87.642857,
+      27.333333
+     ]
+    ]
+   },
+   "x": 87.642857,
+   "y": 27.333333,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 46,
+   "file": "SITE",
+   "code": "C-101",
+   "label": "Unit C-101",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      11.214286,
+      70.444444
+     ]
+    ]
+   },
+   "x": 11.214286,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 47,
+   "file": "SITE",
+   "code": "C-102",
+   "label": "Unit C-102",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      17.071429,
+      70.444444
+     ]
+    ]
+   },
+   "x": 17.071429,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 48,
+   "file": "SITE",
+   "code": "C-103",
+   "label": "Unit C-103",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      22.928571,
+      70.444444
+     ]
+    ]
+   },
+   "x": 22.928571,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 49,
+   "file": "SITE",
+   "code": "C-104",
+   "label": "Unit C-104",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      28.785714,
+      70.444444
+     ]
+    ]
+   },
+   "x": 28.785714,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 50,
+   "file": "SITE",
+   "code": "C-105",
+   "label": "Unit C-105",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      34.642857,
+      70.444444
+     ]
+    ]
+   },
+   "x": 34.642857,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 51,
+   "file": "SITE",
+   "code": "C-106",
+   "label": "Unit C-106",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      40.5,
+      70.444444
+     ]
+    ]
+   },
+   "x": 40.5,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 52,
+   "file": "SITE",
+   "code": "C-201",
+   "label": "Unit C-201",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      11.214286,
+      80.666667
+     ]
+    ]
+   },
+   "x": 11.214286,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 53,
+   "file": "SITE",
+   "code": "C-202",
+   "label": "Unit C-202",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      17.071429,
+      80.666667
+     ]
+    ]
+   },
+   "x": 17.071429,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 54,
+   "file": "SITE",
+   "code": "C-203",
+   "label": "Unit C-203",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      22.928571,
+      80.666667
+     ]
+    ]
+   },
+   "x": 22.928571,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 55,
+   "file": "SITE",
+   "code": "C-204",
+   "label": "Unit C-204",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      28.785714,
+      80.666667
+     ]
+    ]
+   },
+   "x": 28.785714,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 56,
+   "file": "SITE",
+   "code": "C-205",
+   "label": "Unit C-205",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      34.642857,
+      80.666667
+     ]
+    ]
+   },
+   "x": 34.642857,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 57,
+   "file": "SITE",
+   "code": "C-206",
+   "label": "Unit C-206",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      40.5,
+      80.666667
+     ]
+    ]
+   },
+   "x": 40.5,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 58,
+   "file": "SITE",
+   "code": "D-101",
+   "label": "Unit D-101",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      58.357143,
+      70.444444
+     ]
+    ]
+   },
+   "x": 58.357143,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 59,
+   "file": "SITE",
+   "code": "D-102",
+   "label": "Unit D-102",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      64.214286,
+      70.444444
+     ]
+    ]
+   },
+   "x": 64.214286,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 60,
+   "file": "SITE",
+   "code": "D-103",
+   "label": "Unit D-103",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      70.071429,
+      70.444444
+     ]
+    ]
+   },
+   "x": 70.071429,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 61,
+   "file": "SITE",
+   "code": "D-104",
+   "label": "Unit D-104",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      75.928571,
+      70.444444
+     ]
+    ]
+   },
+   "x": 75.928571,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 62,
+   "file": "SITE",
+   "code": "D-105",
+   "label": "Unit D-105",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      81.785714,
+      70.444444
+     ]
+    ]
+   },
+   "x": 81.785714,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 63,
+   "file": "SITE",
+   "code": "D-106",
+   "label": "Unit D-106",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      87.642857,
+      70.444444
+     ]
+    ]
+   },
+   "x": 87.642857,
+   "y": 70.444444,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 64,
+   "file": "SITE",
+   "code": "D-201",
+   "label": "Unit D-201",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      58.357143,
+      80.666667
+     ]
+    ]
+   },
+   "x": 58.357143,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 65,
+   "file": "SITE",
+   "code": "D-202",
+   "label": "Unit D-202",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      64.214286,
+      80.666667
+     ]
+    ]
+   },
+   "x": 64.214286,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 66,
+   "file": "SITE",
+   "code": "D-203",
+   "label": "Unit D-203",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      70.071429,
+      80.666667
+     ]
+    ]
+   },
+   "x": 70.071429,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 67,
+   "file": "SITE",
+   "code": "D-204",
+   "label": "Unit D-204",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      75.928571,
+      80.666667
+     ]
+    ]
+   },
+   "x": 75.928571,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 4 BR - 410 m2"
+  },
+  {
+   "key": 68,
+   "file": "SITE",
+   "code": "D-205",
+   "label": "Unit D-205",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      81.785714,
+      80.666667
+     ]
+    ]
+   },
+   "x": 81.785714,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Townhouse 3 BR - 290 m2"
+  },
+  {
+   "key": 69,
+   "file": "SITE",
+   "code": "D-206",
+   "label": "Unit D-206",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      87.642857,
+      80.666667
+     ]
+    ]
+   },
+   "x": 87.642857,
+   "y": 80.666667,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Villa 5 BR - 520 m2"
+  },
+  {
+   "key": 70,
+   "file": "FLOOR",
+   "code": "G-REC",
+   "label": "Reception",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      7.125891,
+      15.12605
+     ],
+     [
+      35.629454,
+      42.016807
+     ]
+    ]
+   },
+   "x": 21.377672,
+   "y": 28.571429,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 71,
+   "file": "FLOOR",
+   "code": "G-LOB",
+   "label": "Lobby",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      35.629454,
+      15.12605
+     ],
+     [
+      55.819477,
+      55.462185
+     ]
+    ]
+   },
+   "x": 45.724466,
+   "y": 35.294118,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 72,
+   "file": "FLOOR",
+   "code": "G-MR1",
+   "label": "Meeting Room 1",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      55.819477,
+      15.12605
+     ],
+     [
+      76.009501,
+      38.655462
+     ]
+    ]
+   },
+   "x": 65.914489,
+   "y": 26.890756,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 73,
+   "file": "FLOOR",
+   "code": "G-MR2",
+   "label": "Meeting Room 2",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      76.009501,
+      15.12605
+     ],
+     [
+      93.824228,
+      38.655462
+     ]
+    ]
+   },
+   "x": 84.916865,
+   "y": 26.890756,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 74,
+   "file": "FLOOR",
+   "code": "G-CAF",
+   "label": "Cafe",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      7.125891,
+      42.016807
+     ],
+     [
+      35.629454,
+      42.016807
+     ],
+     [
+      35.629454,
+      67.226891
+     ],
+     [
+      23.752969,
+      67.226891
+     ],
+     [
+      23.752969,
+      87.394958
+     ],
+     [
+      7.125891,
+      87.394958
+     ]
+    ]
+   },
+   "x": 21.377672,
+   "y": 64.705882,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 75,
+   "file": "FLOOR",
+   "code": "G-KIT",
+   "label": "Kitchen",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      23.752969,
+      67.226891
+     ],
+     [
+      35.629454,
+      87.394958
+     ]
+    ]
+   },
+   "x": 29.691211,
+   "y": 77.310924,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 76,
+   "file": "FLOOR",
+   "code": "G-WC",
+   "label": "Restrooms",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      35.629454,
+      72.268908
+     ],
+     [
+      47.505938,
+      87.394958
+     ]
+    ]
+   },
+   "x": 41.567696,
+   "y": 79.831933,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 77,
+   "file": "FLOOR",
+   "code": "G-STR",
+   "label": "Stairs",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      47.505938,
+      72.268908
+     ],
+     [
+      55.819477,
+      87.394958
+     ]
+    ]
+   },
+   "x": 51.662708,
+   "y": 79.831933,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 78,
+   "file": "FLOOR",
+   "code": "G-SRV",
+   "label": "Server Room",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      55.819477,
+      63.865546
+     ],
+     [
+      71.258907,
+      87.394958
+     ]
+    ]
+   },
+   "x": 63.539192,
+   "y": 75.630252,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 79,
+   "file": "FLOOR",
+   "code": "G-STO",
+   "label": "Storage",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      71.258907,
+      63.865546
+     ],
+     [
+      93.824228,
+      87.394958
+     ]
+    ]
+   },
+   "x": 82.541568,
+   "y": 75.630252,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 80,
+   "file": "FLOOR",
+   "code": "G-COR",
+   "label": "Corridor",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      35.629454,
+      55.462185
+     ],
+     [
+      93.824228,
+      55.462185
+     ],
+     [
+      93.824228,
+      63.865546
+     ],
+     [
+      55.819477,
+      63.865546
+     ],
+     [
+      55.819477,
+      72.268908
+     ],
+     [
+      35.629454,
+      72.268908
+     ]
+    ]
+   },
+   "x": 64.726841,
+   "y": 63.865546,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 81,
+   "file": "FLOOR",
+   "code": "G-MR3",
+   "label": "Focus Room",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      76.009501,
+      38.655462
+     ],
+     [
+      93.824228,
+      55.462185
+     ]
+    ]
+   },
+   "x": 84.916865,
+   "y": 47.058824,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 82,
+   "file": "FLOOR",
+   "code": "G-PRN",
+   "label": "Print Corner",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      55.819477,
+      38.655462
+     ],
+     [
+      76.009501,
+      55.462185
+     ]
+    ]
+   },
+   "x": 65.914489,
+   "y": 47.058824,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 83,
+   "file": "FLOOR",
+   "code": "F-OPN",
+   "label": "Open Office",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      7.125891,
+      15.12605
+     ],
+     [
+      55.819477,
+      55.462185
+     ]
+    ]
+   },
+   "x": 31.472684,
+   "y": 35.294118,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 84,
+   "file": "FLOOR",
+   "code": "F-MG1",
+   "label": "Manager Office 1",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      55.819477,
+      15.12605
+     ],
+     [
+      73.634204,
+      35.294118
+     ]
+    ]
+   },
+   "x": 64.726841,
+   "y": 25.210084,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 85,
+   "file": "FLOOR",
+   "code": "F-MG2",
+   "label": "Manager Office 2",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      73.634204,
+      15.12605
+     ],
+     [
+      93.824228,
+      35.294118
+     ]
+    ]
+   },
+   "x": 83.729216,
+   "y": 25.210084,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 86,
+   "file": "FLOOR",
+   "code": "F-BRD",
+   "label": "Board Room",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      55.819477,
+      35.294118
+     ],
+     [
+      93.824228,
+      35.294118
+     ],
+     [
+      93.824228,
+      63.865546
+     ],
+     [
+      66.508314,
+      63.865546
+     ],
+     [
+      55.819477,
+      55.462185
+     ]
+    ]
+   },
+   "x": 74.821853,
+   "y": 49.579832,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 87,
+   "file": "FLOOR",
+   "code": "F-TRN",
+   "label": "Training Room",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      7.125891,
+      55.462185
+     ],
+     [
+      35.629454,
+      87.394958
+     ]
+    ]
+   },
+   "x": 21.377672,
+   "y": 71.428571,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 88,
+   "file": "FLOOR",
+   "code": "F-PAN",
+   "label": "Pantry",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      35.629454,
+      72.268908
+     ],
+     [
+      47.505938,
+      87.394958
+     ]
+    ]
+   },
+   "x": 41.567696,
+   "y": 79.831933,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 89,
+   "file": "FLOOR",
+   "code": "F-STR",
+   "label": "Stairs",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      47.505938,
+      72.268908
+     ],
+     [
+      55.819477,
+      87.394958
+     ]
+    ]
+   },
+   "x": 51.662708,
+   "y": 79.831933,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 90,
+   "file": "FLOOR",
+   "code": "F-WC",
+   "label": "Restrooms",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      55.819477,
+      72.268908
+     ],
+     [
+      66.508314,
+      87.394958
+     ]
+    ]
+   },
+   "x": 61.163895,
+   "y": 79.831933,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 91,
+   "file": "FLOOR",
+   "code": "F-PB1",
+   "label": "Phone Booth 1",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      66.508314,
+      72.268908
+     ],
+     [
+      76.009501,
+      87.394958
+     ]
+    ]
+   },
+   "x": 71.258907,
+   "y": 79.831933,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 92,
+   "file": "FLOOR",
+   "code": "F-PB2",
+   "label": "Phone Booth 2",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      76.009501,
+      72.268908
+     ],
+     [
+      85.510689,
+      87.394958
+     ]
+    ]
+   },
+   "x": 80.760095,
+   "y": 79.831933,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 93,
+   "file": "FLOOR",
+   "code": "F-IT",
+   "label": "IT Desk",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      85.510689,
+      63.865546
+     ],
+     [
+      93.824228,
+      87.394958
+     ]
+    ]
+   },
+   "x": 89.667458,
+   "y": 75.630252,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  },
+  {
+   "key": 94,
+   "file": "FLOOR",
+   "code": "F-COR",
+   "label": "Corridor",
+   "parent": null,
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      35.629454,
+      55.462185
+     ],
+     [
+      55.819477,
+      55.462185
+     ],
+     [
+      66.508314,
+      63.865546
+     ],
+     [
+      85.510689,
+      63.865546
+     ],
+     [
+      85.510689,
+      72.268908
+     ],
+     [
+      35.629454,
+      72.268908
+     ]
+    ]
+   },
+   "x": 60.570071,
+   "y": 63.865546,
+   "page": 2,
+   "color": null,
+   "icon": null,
+   "info": null
+  }
+ ],
+ "results": [
+  {
+   "file": "CAR",
+   "key": "CLM-1001",
+   "code": "DOOR_FL",
+   "status": "MAJOR",
+   "details": "Dent 30 cm, paint cracked",
+   "amount": 2400
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1001",
+   "code": "DOOR_FL_HANDLE",
+   "status": "MINOR",
+   "details": "Handle scratched",
+   "amount": 180
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1001",
+   "code": "FRONT_BUMPER",
+   "status": "MAJOR",
+   "details": "Bumper cracked, clips broken",
+   "amount": 1900
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1001",
+   "code": "HOOD",
+   "status": "MINOR",
+   "details": "Two stone chips",
+   "amount": 350
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1001",
+   "code": "MIRROR_L",
+   "status": "SCRATCH",
+   "details": "Mirror cap scuffed",
+   "amount": 120
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1002",
+   "code": "REAR_BUMPER",
+   "status": "MINOR",
+   "details": "Parking scrape",
+   "amount": 600
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1002",
+   "code": "TRUNK",
+   "status": "REPAIRED",
+   "details": "Dent pulled, polished",
+   "amount": 0
+  },
+  {
+   "file": "CAR",
+   "key": "CLM-1002",
+   "code": "DOOR_RR",
+   "status": "SCRATCH",
+   "details": "Key scratch 40 cm",
+   "amount": 450
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-101",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2704000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-102",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2147000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-103",
+   "status": "RESERVED",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1538000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-104",
+   "status": "SOLD",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2749000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-105",
+   "status": "AVAILABLE",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1568000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-106",
+   "status": "VACANT",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2207000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-201",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1508000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-202",
+   "status": "AVAILABLE",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2147000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-203",
+   "status": "RESERVED",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2734000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-204",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2177000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-205",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1568000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "A-206",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2779000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-101",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2884000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-102",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2327000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-103",
+   "status": "RESERVED",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1718000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-104",
+   "status": "SOLD",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2929000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-105",
+   "status": "AVAILABLE",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1748000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-106",
+   "status": "VACANT",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2387000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-201",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1688000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-202",
+   "status": "AVAILABLE",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2327000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-203",
+   "status": "RESERVED",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2914000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-204",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2357000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-205",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1748000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "B-206",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2959000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-101",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2704000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-102",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2147000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-103",
+   "status": "RESERVED",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1538000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-104",
+   "status": "SOLD",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2749000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-105",
+   "status": "AVAILABLE",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1568000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-106",
+   "status": "VACANT",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2207000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-201",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1508000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-202",
+   "status": "AVAILABLE",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2147000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-203",
+   "status": "RESERVED",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2734000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-204",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2177000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-205",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1568000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "C-206",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2779000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-101",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2884000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-102",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2327000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-103",
+   "status": "RESERVED",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1718000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-104",
+   "status": "SOLD",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2929000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-105",
+   "status": "AVAILABLE",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1748000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-106",
+   "status": "VACANT",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2387000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-201",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1688000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-202",
+   "status": "AVAILABLE",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2327000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-203",
+   "status": "RESERVED",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2914000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-204",
+   "status": "SOLD",
+   "details": "Villa 4 BR, 410 m2",
+   "amount": 2357000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-205",
+   "status": "SOLD",
+   "details": "Townhouse 3 BR, 290 m2",
+   "amount": 1748000
+  },
+  {
+   "file": "SITE",
+   "key": null,
+   "code": "D-206",
+   "status": "AVAILABLE",
+   "details": "Villa 5 BR, 520 m2",
+   "amount": 2959000
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "G-MR1",
+   "status": "OCCUPIED",
+   "details": "Sales weekly - until 11:30",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "G-MR2",
+   "status": "FREE",
+   "details": "Free all afternoon",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "G-MR3",
+   "status": "OCCUPIED",
+   "details": "Interview - until 15:00",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "G-SRV",
+   "status": "MAINTENANCE",
+   "details": "Cooling unit service",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "G-KIT",
+   "status": "MAINTENANCE",
+   "details": "Dishwasher leaking",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "F-BRD",
+   "status": "OCCUPIED",
+   "details": "Board meeting - all day",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "F-TRN",
+   "status": "FREE",
+   "details": "Free",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "F-PB1",
+   "status": "OCCUPIED",
+   "details": "Call - 20 min",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "F-PB2",
+   "status": "FREE",
+   "details": "Free",
+   "amount": null
+  },
+  {
+   "file": "FLOOR",
+   "key": null,
+   "code": "F-MG1",
+   "status": "OCCUPIED",
+   "details": "In office",
+   "amount": null
+  }
+ ]
+}

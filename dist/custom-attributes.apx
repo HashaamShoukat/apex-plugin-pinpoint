@@ -1,0 +1,1378 @@
+customAttribute attribute_01 (
+    apexlangName: fileSource
+    attribute: 1
+    name: File Source
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptFile
+        sequence: 10
+    }
+    default {
+        value: SQL
+    }
+    help {
+        helpText:
+            ```
+            Where the plan comes from: a File Query that returns the file from a table, a URL (also #APP_FILES#plan.pdf or &P1_URL.), or no file at all - a blank board for layouts drawn with areas only. Images (PNG, JPEG, SVG, WebP, GIF) and PDF files (every page) are shown.
+            ```
+    }
+
+    entry sql (
+        sequence: 10
+        display: File Query (BLOB)
+        return: SQL
+    )
+
+    entry url (
+        sequence: 20
+        display: URL
+        return: URL
+    )
+
+    entry none (
+        sequence: 30
+        display: No File (blank board)
+        return: NONE
+    )
+)
+
+customAttribute attribute_02 (
+    apexlangName: fileQuery
+    attribute: 2
+    name: File Query
+    type: sqlQuery
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptFile
+        sequence: 20
+    }
+    dependingOn {
+        attribute: @attribute_01/component
+        conditionType: =
+        value: SQL
+    }
+    help {
+        helpText:
+            ```
+            Returns one row: the file (BLOB), its MIME type and its file name, in that order. Bind page items as usual and list them in Page Items to Submit, e.g.
+
+            select plan_file, mime_type, file_name
+              from my_plans
+             where plan_id = :P10_PLAN_ID
+
+            The file is sent to the browser by the plug-in (cached per file); no row shows the No Data Found message.
+            ```
+    }
+)
+
+customAttribute attribute_03 (
+    apexlangName: fileUrl
+    attribute: 3
+    name: File URL
+    type: text
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptFile
+        sequence: 30
+    }
+    dependingOn {
+        attribute: @attribute_01/component
+        conditionType: =
+        value: URL
+    }
+    help {
+        helpText:
+            ```
+            The plan's address, e.g. #APP_FILES#site-plan.svg, #WORKSPACE_FILES#floor-1.pdf or &P10_PLAN_URL. (substituted when the region loads and refreshes). A URL on another site is fine to view, but Download as PNG needs the site to allow it (CORS).
+            ```
+    }
+)
+
+customAttribute attribute_04 (
+    apexlangName: uploadItem
+    attribute: 4
+    name: Upload Preview Item
+    type: pageItem
+    appearance {
+        attributeGroup: @pptFile
+        sequence: 40
+    }
+    help {
+        helpText: Optional File Upload item on the same page. When a user picks a file there, PinPoint shows it at once, before the page is saved - so areas can be drawn on a new plan right away.
+    }
+)
+
+customAttribute attribute_05 (
+    apexlangName: idColumn
+    attribute: 5
+    name: ID Column
+    type: regionSqlQueryColumn
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 50
+    }
+    help {
+        helpText: The column that identifies a pin or area (usually the primary key). Save To = Table uses it as the key (an identity column or a column with a default, for new rows).
+    }
+)
+
+customAttribute attribute_06 (
+    apexlangName: codeColumn
+    attribute: 6
+    name: Code Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 60
+    }
+    help {
+        helpText: A stable code such as DOOR_FL or UNIT_A101, found by search, the JavaScript API (select, highlight) and the Label List. Empty = the ID is the code.
+    }
+)
+
+customAttribute attribute_07 (
+    apexlangName: labelColumn
+    attribute: 7
+    name: Label Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 70
+    }
+    help {
+        helpText: The name shown on the plan, in the tooltip and in search, e.g. Front-left door.
+    }
+)
+
+customAttribute attribute_08 (
+    apexlangName: parentColumn
+    attribute: 8
+    name: Parent ID Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 80
+    }
+    help {
+        helpText: The ID of the area this one lies in - a sub-area such as the door handle inside the door. Sub-areas are shown as a path (Door > Handle), move with their parent, and their status also marks the parent (Status Style Mark Parent Areas).
+    }
+)
+
+customAttribute attribute_09 (
+    apexlangName: shapeColumn
+    attribute: 9
+    name: Shape Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 90
+    }
+    help {
+        helpText:
+            ```
+            The pin or area as JSON, in percent of the page (0 to 100):
+            {"type":"rect","points":[[x1,y1],[x2,y2]]}
+            {"type":"ellipse","points":[[x1,y1],[x2,y2]]} (its box)
+            {"type":"polygon","points":[[x,y],[x,y],[x,y],...]}
+            {"type":"pin","points":[[x,y]]}
+            Needed for areas; without it only pins (X and Y Columns) are shown and drawn.
+            ```
+    }
+)
+
+customAttribute attribute_10 (
+    apexlangName: xColumn
+    attribute: 10
+    name: X Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 100
+    }
+    help {
+        helpText:
+            ```
+            Pins without a Shape: the horizontal position in percent of the page width (0 = left, 100 = right). When saving, every pin and area writes its centre here.
+            ```
+    }
+)
+
+customAttribute attribute_11 (
+    apexlangName: yColumn
+    attribute: 11
+    name: Y Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 110
+    }
+    help {
+        helpText:
+            ```
+            Pins without a Shape: the vertical position in percent of the page height (0 = top, 100 = bottom).
+            ```
+    }
+)
+
+customAttribute attribute_12 (
+    apexlangName: pageColumn
+    attribute: 12
+    name: PDF Page Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 120
+    }
+    help {
+        helpText:
+            ```
+            For PDF files with more than one page: a number column with the page the pin or area is on (1 = first page). Only the current page's areas are shown; new areas get the page they are drawn on, and Save To = Table writes it to this column. Empty = everything is on page 1, and areas can only be drawn on page 1. Areas with a page number the file does not have are listed under "Not on the plan" in Edit mode. (Links are set under Behavior.)
+            ```
+    }
+)
+
+customAttribute attribute_13 (
+    apexlangName: colorColumn
+    attribute: 13
+    name: Color Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 130
+    }
+    help {
+        helpText: The area's own colour (hex, rgb(), a CSS colour name or var(--x)), chosen when drawing. The Status Color wins over it.
+    }
+)
+
+customAttribute attribute_14 (
+    apexlangName: iconColumn
+    attribute: 14
+    name: Icon Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 140
+    }
+    help {
+        helpText:
+            ```
+            A pin's look: PIN, DOT, SQUARE, DIAMOND, STAR or FLAG, or a Font APEX icon such as fa-car (drawn inside a pin). Empty = Pin Style.
+            ```
+    }
+)
+
+customAttribute attribute_15 (
+    apexlangName: tooltipColumn
+    attribute: 15
+    name: Tooltip Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptColumns
+        sequence: 150
+    }
+    help {
+        helpText: Extra text for the tooltip, e.g. a unit's size and price. The tooltip shows the label path, this text and the status (or the Tooltip template under Appearance).
+    }
+)
+
+customAttribute attribute_16 (
+    apexlangName: statusColumn
+    attribute: 16
+    name: Status Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptStatus
+        sequence: 160
+    }
+    help {
+        helpText: The area's status, e.g. SOLD / RESERVED / AVAILABLE for a unit, or the worst damage of a car part (join or select it in the region query). Areas with a status stand out (Status Style), are counted in the legend and can be filtered. Empty = no status.
+    }
+)
+
+customAttribute attribute_17 (
+    apexlangName: statusColorColumn
+    attribute: 17
+    name: Status Color Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptStatus
+        sequence: 170
+    }
+    help {
+        helpText:
+            ```
+            The status colour: outline, pin, legend and badge (hex, rgb(), a CSS colour name or var(--x)), e.g.
+            case status when 'SOLD' then '#d93025' when 'RESERVED' then '#f29900' else '#188038' end as status_color
+            Empty = a colour of its own per status value.
+            ```
+    }
+)
+
+customAttribute attribute_18 (
+    apexlangName: statusBgColumn
+    attribute: 18
+    name: Status Background Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptStatus
+        sequence: 180
+    }
+    help {
+        helpText:
+            ```
+            The fill of an area with a status, e.g. a light shade such as #fce8e6 (drawn quite solid) or rgba(217,48,37,.35). Empty = the Status Color, lightly.
+            ```
+    }
+)
+
+customAttribute attribute_19 (
+    apexlangName: badgeColumn
+    attribute: 19
+    name: Badge Column
+    type: regionSqlQueryColumn
+    appearance {
+        attributeGroup: @pptStatus
+        sequence: 190
+    }
+    help {
+        helpText: A short text or number shown in a badge at the area's corner, e.g. the number of damages of a car part or a unit's number of bedrooms. Shown when Status Style includes Badge.
+    }
+)
+
+customAttribute attribute_20 (
+    apexlangName: statusStyle
+    attribute: 20
+    name: Status Style
+    type: checkboxes
+    appearance {
+        attributeGroup: @pptStatus
+        sequence: 200
+    }
+    default {
+        value: FILL:BADGE:PARENT
+    }
+    help {
+        helpText: How an area with a status stands out. Mark Parent Areas draws a dashed outline on the areas around a sub-area with a status, so a damaged door handle also shows on the door when zoomed out. The legend lists the values in the order they first appear in the region query (order by your own severity).
+    }
+
+    entry fill (
+        sequence: 10
+        display: Fill
+        return: FILL
+    )
+
+    entry outline (
+        sequence: 20
+        display: Thick Outline
+        return: OUTLINE
+    )
+
+    entry pulse (
+        sequence: 30
+        display: Pulse
+        return: PULSE
+    )
+
+    entry badge (
+        sequence: 40
+        display: Badge
+        return: BADGE
+    )
+
+    entry parent (
+        sequence: 50
+        display: Mark Parent Areas
+        return: PARENT
+    )
+
+    entry dim (
+        sequence: 60
+        display: Dim Areas Without Status
+        return: DIM
+    )
+)
+
+customAttribute attribute_21 (
+    apexlangName: clickAction
+    attribute: 21
+    name: Click
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 210
+    }
+    default {
+        value: NONE
+    }
+    help {
+        helpText: What a click (tap) on a pin or area does. The Area Click event always fires, for dynamic actions (this.data has id, code, label, path, x, y, page, status and row).
+    }
+
+    entry none (
+        sequence: 10
+        display: Event Only
+        return: NONE
+    )
+
+    entry items (
+        sequence: 20
+        display: Set Page Items
+        return: ITEMS
+    )
+
+    entry link (
+        sequence: 30
+        display: Open Link
+        return: LINK
+    )
+)
+
+customAttribute attribute_22 (
+    apexlangName: dblClickAction
+    attribute: 22
+    name: Double Click
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 220
+    }
+    default {
+        value: NONE
+    }
+    help {
+        helpText: What a double click (double tap) does; the Area Double Click event always fires. With a double click action, a single click waits a quarter of a second to tell them apart.
+    }
+
+    entry none (
+        sequence: 10
+        display: Event Only
+        return: NONE
+    )
+
+    entry items (
+        sequence: 20
+        display: Set Page Items
+        return: ITEMS
+    )
+
+    entry link (
+        sequence: 30
+        display: Open Link
+        return: LINK
+    )
+)
+
+customAttribute attribute_23 (
+    apexlangName: spotAction
+    attribute: 23
+    name: Empty Spot Click
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 230
+    }
+    default {
+        value: NONE
+    }
+    help {
+        helpText:
+            ```
+            A click on the plan outside the pins and areas, e.g. to open a form for a new pin at that spot: Empty Spot Link with P20_X = #X#, P20_Y = #Y#, P20_PAGE = #PAGE#.
+            ```
+    }
+
+    entry none (
+        sequence: 10
+        display: Event Only
+        return: NONE
+    )
+
+    entry items (
+        sequence: 20
+        display: Set Page Items
+        return: ITEMS
+    )
+
+    entry link (
+        sequence: 30
+        display: Open Link
+        return: LINK
+    )
+)
+
+customAttribute attribute_24 (
+    apexlangName: itemsToSet
+    attribute: 24
+    name: Items to Set
+    type: text
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 240
+    }
+    help {
+        helpText:
+            ```
+            For Set Page Items: item:value pairs separated by commas, e.g. P10_AREA_ID:ID, P10_LABEL:LABEL, P10_STATUS:STATUS. Values: any column of the region query, or ID, CODE, LABEL, PATH, PARENT_ID, PARENT_LABEL, PAGE, X, Y (where clicked) and SHAPE. An empty spot sets X, Y and PAGE.
+            ```
+    }
+)
+
+customAttribute attribute_25 (
+    apexlangName: link
+    attribute: 25
+    name: Link
+    type: linkToTargetPageUrl
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 250
+    }
+    help {
+        helpText:
+            ```
+            Where a pin or area goes for Open Link - built with the Link Builder, like a report column link: #COLUMN_NAME# of the region query (also its status, e.g. #RESULT_ID# to open an existing record), #X#, #Y# and #PAGE#. Values are taken on the server and checksums added; a modal page opens as a dialog, and when it closes the region refreshes.
+            ```
+    }
+)
+
+customAttribute attribute_26 (
+    apexlangName: spotLink
+    attribute: 26
+    name: Empty Spot Link
+    type: linkToTargetPageUrl
+    appearance {
+        attributeGroup: @pptBehavior
+        sequence: 260
+    }
+    help {
+        helpText:
+            ```
+            For an Empty Spot Click: #X#, #Y# (percent, six decimals) and #PAGE# of the spot.
+            ```
+    }
+)
+
+customAttribute attribute_27 (
+    apexlangName: editing
+    attribute: 27
+    name: Editing
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 270
+    }
+    default {
+        value: NONE
+    }
+    help {
+        helpText:
+            ```
+            Lets users draw and change pins and areas (an Edit button in the toolbar). When Condition Is True works like a server-side condition: checked when the page loads and again on the server for every save.
+            ```
+    }
+
+    entry none (
+        sequence: 10
+        display: Off (view only)
+        return: NONE
+    )
+
+    entry allowed (
+        sequence: 20
+        display: Always
+        return: ALLOWED
+    )
+
+    entry condition (
+        sequence: 30
+        display: When Condition Is True
+        return: CONDITION
+    )
+)
+
+customAttribute attribute_28 (
+    apexlangName: editCondition
+    attribute: 28
+    name: Condition Type
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 280
+    }
+    default {
+        value: AUTH
+    }
+    dependingOn {
+        attribute: @attribute_27/component
+        conditionType: =
+        value: CONDITION
+    }
+    help {
+        helpText:
+            ```
+            Who may edit. Authorization Scheme: the name of one of the application's schemes. PL/SQL Function Body: returns true or false. Rows Returned: a query that returns a row. Item = Value, Item Is In List (values separated by commas) and Item Is Not Null: a page or application item's value in session state.
+            ```
+    }
+
+    entry auth (
+        sequence: 10
+        display: Authorization Scheme
+        return: AUTH
+    )
+
+    entry func (
+        sequence: 20
+        display: PL/SQL Function Body
+        return: FUNC
+    )
+
+    entry exists (
+        sequence: 30
+        display: Rows Returned
+        return: EXISTS
+    )
+
+    entry equals (
+        sequence: 40
+        display: Item = Value
+        return: EQUALS
+    )
+
+    entry inlist (
+        sequence: 50
+        display: Item Is In List
+        return: INLIST
+    )
+
+    entry notnull (
+        sequence: 60
+        display: Item Is Not Null
+        return: NOTNULL
+    )
+)
+
+customAttribute attribute_29 (
+    apexlangName: editAuth
+    attribute: 29
+    name: Authorization Scheme
+    type: text
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 290
+    }
+    dependingOn {
+        attribute: @attribute_28/component
+        conditionType: =
+        value: AUTH
+    }
+    help {
+        helpText: The name of an authorization scheme of the application, e.g. ADMINISTRATORS or Can Edit Plans.
+    }
+)
+
+customAttribute attribute_30 (
+    apexlangName: editFunc
+    attribute: 30
+    name: PL/SQL Function Body
+    type: plsqlFunctionBodyReturningBoolean
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 300
+    }
+    dependingOn {
+        attribute: @attribute_28/component
+        conditionType: =
+        value: FUNC
+    }
+    help {
+        helpText:
+            ```
+            Returns true for the users who may edit, e.g.
+            return :APP_USER = :P10_OWNER or apex_acl.has_user_role(p_role_static_id => 'EDITOR');
+            ```
+    }
+)
+
+customAttribute attribute_31 (
+    apexlangName: editExists
+    attribute: 31
+    name: SQL Query
+    type: sqlQuery
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 310
+    }
+    dependingOn {
+        attribute: @attribute_28/component
+        conditionType: =
+        value: EXISTS
+    }
+    help {
+        helpText:
+            ```
+            Editing is allowed when this query returns a row, e.g.
+            select 1 from plan_editors where plan_id = :P10_PLAN_ID and user_name = :APP_USER
+            ```
+    }
+)
+
+customAttribute attribute_32 (
+    apexlangName: editItem
+    attribute: 32
+    name: Item
+    type: pageItem
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 320
+    }
+    dependingOn {
+        attribute: @attribute_28/component
+        conditionType: inList
+        list: [
+            EQUALS
+            INLIST
+            NOTNULL
+        ]
+    }
+    help {
+        helpText: The page or application item whose session state value is checked (for a page item set on the page, list it in Page Items to Submit, or set it before the region renders).
+    }
+)
+
+customAttribute attribute_33 (
+    apexlangName: editValue
+    attribute: 33
+    name: Value
+    type: text
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 330
+    }
+    dependingOn {
+        attribute: @attribute_28/component
+        conditionType: inList
+        list: [
+            EQUALS
+            INLIST
+        ]
+    }
+    help {
+        helpText:
+            ```
+            Item = Value: the value. Item Is In List: values separated by commas, e.g. DRAFT,OPEN.
+            ```
+    }
+)
+
+customAttribute attribute_34 (
+    apexlangName: saveTo
+    attribute: 34
+    name: Save To
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 340
+    }
+    default {
+        value: TABLE
+    }
+    dependingOn {
+        attribute: @attribute_27/component
+        conditionType: inList
+        list: [
+            ALLOWED
+            CONDITION
+        ]
+    }
+    help {
+        helpText:
+            ```
+            Table: PinPoint inserts, updates and deletes rows of the Table, using the column names chosen under Columns (so the region query should select those columns by their real names). PL/SQL Code: your code runs once per change. Page Item: the whole list goes into a page item as JSON, saved by your page process.
+            ```
+    }
+
+    entry table (
+        sequence: 10
+        display: Table
+        return: TABLE
+    )
+
+    entry plsql (
+        sequence: 20
+        display: PL/SQL Code
+        return: PLSQL
+    )
+
+    entry item (
+        sequence: 30
+        display: Page Item (JSON)
+        return: ITEM
+    )
+)
+
+customAttribute attribute_35 (
+    apexlangName: saveTable
+    attribute: 35
+    name: Table
+    type: text
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 350
+    }
+    dependingOn {
+        attribute: @attribute_34/component
+        conditionType: =
+        value: TABLE
+    }
+    help {
+        helpText: The table (or OWNER.TABLE) to save to. Its ID column needs an identity or default for new rows. Only rows of the region query can be changed or deleted.
+    }
+)
+
+customAttribute attribute_36 (
+    apexlangName: keyColumns
+    attribute: 36
+    name: Key Columns
+    type: text
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 360
+    }
+    dependingOn {
+        attribute: @attribute_34/component
+        conditionType: =
+        value: TABLE
+    }
+    help {
+        helpText:
+            ```
+            Columns set from page items on new rows and used to scope updates and deletes, as column:item pairs separated by commas, e.g. PLAN_ID:P10_PLAN_ID. List the items in Page Items to Submit.
+            ```
+    }
+)
+
+customAttribute attribute_37 (
+    apexlangName: saveCode
+    attribute: 37
+    name: Save Code
+    type: plsqlCode
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 370
+    }
+    dependingOn {
+        attribute: @attribute_34/component
+        conditionType: =
+        value: PLSQL
+    }
+    help {
+        helpText:
+            ```
+            Runs once per change, in order (deletes, then new areas parents first, then updates). Binds: :PPT_ACTION (INSERT, UPDATE or DELETE), :PPT_ID (set it for INSERT - new sub-areas get it as :PPT_PARENT_ID), :PPT_PARENT_ID, :PPT_CODE, :PPT_LABEL, :PPT_SHAPE (JSON), :PPT_X, :PPT_Y (centre), :PPT_PAGE, :PPT_COLOR, :PPT_ICON, and page items. Raise an error with raise_application_error(-20001, 'message') to refuse; nothing of the save is kept then.
+
+            case :PPT_ACTION
+            when 'INSERT' then
+                insert into my_areas (plan_id, code, label, parent_id, shape, page_no)
+                values (:P10_PLAN_ID, :PPT_CODE, :PPT_LABEL, :PPT_PARENT_ID, :PPT_SHAPE, :PPT_PAGE)
+                returning area_id into :PPT_ID;
+            when 'UPDATE' then
+                update my_areas set code = :PPT_CODE, label = :PPT_LABEL, parent_id = :PPT_PARENT_ID, shape = :PPT_SHAPE
+                 where area_id = :PPT_ID;
+            else
+                delete my_areas where area_id = :PPT_ID;
+            end case;
+            ```
+    }
+)
+
+customAttribute attribute_38 (
+    apexlangName: saveItem
+    attribute: 38
+    name: Save Item
+    type: pageItem
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 380
+    }
+    dependingOn {
+        attribute: @attribute_34/component
+        conditionType: =
+        value: ITEM
+    }
+    help {
+        helpText:
+            ```
+            A (hidden) page item that receives the whole list on every change as JSON: [{"id":"12","ref":"12","parent":null,"code":"DOOR","label":"Door","page":1,"shape":{"type":"rect","points":[[10,20],[30,40]]},"x":20,"y":30,"color":null,"icon":null}, ...]. New areas have id null and a ref such as ~1 (their children's parent). Set Value Protected = No on a hidden item.
+            ```
+    }
+)
+
+customAttribute attribute_39 (
+    apexlangName: shapeTypes
+    attribute: 39
+    name: Shapes
+    type: checkboxes
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 390
+    }
+    default {
+        value: PIN:RECT:ELLIPSE:POLYGON
+    }
+    dependingOn {
+        attribute: @attribute_27/component
+        conditionType: inList
+        list: [
+            ALLOWED
+            CONDITION
+        ]
+    }
+    help {
+        helpText: What users can draw. Areas need a Shape Column.
+    }
+
+    entry pin (
+        sequence: 10
+        display: Pin
+        return: PIN
+    )
+
+    entry rect (
+        sequence: 20
+        display: Rectangle
+        return: RECT
+    )
+
+    entry ellipse (
+        sequence: 30
+        display: Ellipse
+        return: ELLIPSE
+    )
+
+    entry polygon (
+        sequence: 40
+        display: Polygon
+        return: POLYGON
+    )
+)
+
+customAttribute attribute_40 (
+    apexlangName: labelQuery
+    attribute: 40
+    name: Label List Query
+    type: sqlQuery
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 400
+    }
+    dependingOn {
+        attribute: @attribute_27/component
+        conditionType: inList
+        list: [
+            ALLOWED
+            CONDITION
+        ]
+    }
+    help {
+        helpText: Optional list to pick labels from (display value, return value), e.g. the parts of a car. Picking one sets the label and the area's code to the return value. Users can still type their own.
+    }
+)
+
+customAttribute attribute_41 (
+    apexlangName: startIn
+    attribute: 41
+    name: Start In
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptEditing
+        sequence: 410
+    }
+    default {
+        value: VIEW
+    }
+    dependingOn {
+        attribute: @attribute_27/component
+        conditionType: inList
+        list: [
+            ALLOWED
+            CONDITION
+        ]
+    }
+    help {
+        helpText: Edit Mode opens with the drawing tools, e.g. on a setup page.
+    }
+
+    entry view (
+        sequence: 10
+        display: View Mode
+        return: VIEW
+    )
+
+    entry edit (
+        sequence: 20
+        display: Edit Mode
+        return: EDIT
+    )
+)
+
+customAttribute attribute_42 (
+    apexlangName: height
+    attribute: 42
+    name: Height
+    type: integer
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 420
+    }
+    builder {
+        unit: px
+    }
+    default {
+        value: 560
+    }
+    help {
+        helpText: Height of the plan in pixels. 0 = down to the bottom of the window. Phones use at most about three quarters of the screen.
+    }
+)
+
+customAttribute attribute_43 (
+    apexlangName: showAreas
+    attribute: 43
+    name: Show Areas
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 430
+    }
+    default {
+        value: ALWAYS
+    }
+    help {
+        helpText: On Hover Only keeps a photo clean until the pointer is over an area. With Status shows only the areas that have a status (e.g. the damage on a car).
+    }
+
+    entry always (
+        sequence: 10
+        display: Always
+        return: ALWAYS
+    )
+
+    entry hover (
+        sequence: 20
+        display: On Hover Only
+        return: HOVER
+    )
+
+    entry status (
+        sequence: 30
+        display: With Status (others on hover)
+        return: STATUS
+    )
+)
+
+customAttribute attribute_44 (
+    apexlangName: showLabels
+    attribute: 44
+    name: Show Labels
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 440
+    }
+    default {
+        value: HOVER
+    }
+    help {
+        helpText: Labels on the plan keep their size at every zoom; a label that does not fit its area waits for hover or zoom. In edit mode they are always shown.
+    }
+
+    entry hover (
+        sequence: 10
+        display: On Hover
+        return: HOVER
+    )
+
+    entry always (
+        sequence: 20
+        display: Always
+        return: ALWAYS
+    )
+
+    entry none (
+        sequence: 30
+        display: Never
+        return: NONE
+    )
+)
+
+customAttribute attribute_45 (
+    apexlangName: pinStyle
+    attribute: 45
+    name: Pin Style
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 450
+    }
+    default {
+        value: PIN
+    }
+    help {
+        helpText: The default look of pins (the Icon Column can choose per pin).
+    }
+
+    entry pin (
+        sequence: 10
+        display: Pin
+        return: PIN
+    )
+
+    entry dot (
+        sequence: 20
+        display: Dot
+        return: DOT
+    )
+
+    entry square (
+        sequence: 30
+        display: Square
+        return: SQUARE
+    )
+
+    entry diamond (
+        sequence: 40
+        display: Diamond
+        return: DIAMOND
+    )
+
+    entry star (
+        sequence: 50
+        display: Star
+        return: STAR
+    )
+
+    entry flag (
+        sequence: 60
+        display: Flag
+        return: FLAG
+    )
+)
+
+customAttribute attribute_46 (
+    apexlangName: pinSize
+    attribute: 46
+    name: Pin Size
+    type: integer
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 460
+    }
+    builder {
+        unit: px
+    }
+    default {
+        value: 30
+    }
+    help {
+        helpText: Pins keep this size at every zoom.
+    }
+)
+
+customAttribute attribute_47 (
+    apexlangName: accentColor
+    attribute: 47
+    name: Color
+    type: color
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 470
+    }
+    help {
+        helpText: Colour of pins and areas without their own colour or status. Empty = the theme's primary colour.
+    }
+)
+
+customAttribute attribute_48 (
+    apexlangName: toolbar
+    attribute: 48
+    name: Toolbar
+    type: checkboxes
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 480
+    }
+    default {
+        value: SEARCH:PAGES:ZOOM:FIT:LEGEND:STATUS:FULLSCREEN:EXPORT
+    }
+    help {
+        helpText: Search finds labels, codes, status values and tooltips (Enter jumps to the next one). The legend counts the status values; click one to show only those areas. Wheel, pinch, drag and the keyboard (+ - 0 and the arrow keys) always zoom and pan.
+    }
+
+    entry search (
+        sequence: 10
+        display: Search
+        return: SEARCH
+    )
+
+    entry pages (
+        sequence: 20
+        display: PDF Pages
+        return: PAGES
+    )
+
+    entry zoom (
+        sequence: 30
+        display: Zoom Buttons
+        return: ZOOM
+    )
+
+    entry fit (
+        sequence: 40
+        display: Fit to View
+        return: FIT
+    )
+
+    entry legend (
+        sequence: 50
+        display: Status Legend
+        return: LEGEND
+    )
+
+    entry status (
+        sequence: 60
+        display: With Status Only
+        return: STATUS
+    )
+
+    entry fullscreen (
+        sequence: 70
+        display: Full Screen
+        return: FULLSCREEN
+    )
+
+    entry export (
+        sequence: 80
+        display: Download as PNG
+        return: EXPORT
+    )
+)
+
+customAttribute attribute_49 (
+    apexlangName: tooltip
+    attribute: 49
+    name: Tooltip
+    type: textarea
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 490
+    }
+    help {
+        helpText:
+            ```
+            Your own tooltip as HTML with #LABEL#, #PATH#, #CODE# and #COLUMN_NAME# of the region query (values are escaped), e.g. <b>#LABEL#</b><br>#AREA_SQM# m2 - #PRICE# - #STATUS#. Empty = the label path, the Tooltip Column and the status.
+            ```
+    }
+)
+
+customAttribute attribute_50 (
+    apexlangName: mouseWheel
+    attribute: 50
+    name: Mouse Wheel
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        attributeGroup: @pptAppearance
+        sequence: 500
+    }
+    default {
+        value: ZOOM
+    }
+    help {
+        helpText: Use Ctrl when the plan sits in a long page that users scroll through. Full screen always zooms.
+    }
+
+    entry zoom (
+        sequence: 10
+        display: Zooms
+        return: ZOOM
+    )
+
+    entry ctrl (
+        sequence: 20
+        display: Zooms with Ctrl (scrolls the page otherwise)
+        return: CTRL
+    )
+)
+

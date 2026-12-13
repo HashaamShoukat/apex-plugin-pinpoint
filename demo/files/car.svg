@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7f1"/><stop offset=".5" stop-color="#f7f9fc"/><stop offset="1" stop-color="#dfe7f1"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b7896"/><stop offset="1" stop-color="#8eaac6"/></linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d5e3"/><stop offset=".5" stop-color="#e9eef5"/><stop offset="1" stop-color="#c9d5e3"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e8ecf2" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="640" fill="#fbfcfe"/><rect width="1200" height="640" fill="url(#grid)"/>
+<text x="600" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Vehicle inspection diagram - top view</text>
+<text x="600" y="70" text-anchor="middle" font-size="14" fill="#6b7280">Tap a panel to record damage. Sub-areas: door handles and mirrors.</text>
+<g fill="#2b2f36">
+  <rect x="842" y="84" width="118" height="44" rx="14"/><rect x="230" y="84" width="118" height="44" rx="14"/>
+  <rect x="842" y="512" width="118" height="44" rx="14"/><rect x="230" y="512" width="118" height="44" rx="14"/>
+</g>
+<g fill="#59606b"><rect x="862" y="92" width="78" height="10" rx="5"/><rect x="250" y="92" width="78" height="10" rx="5"/><rect x="862" y="538" width="78" height="10" rx="5"/><rect x="250" y="538" width="78" height="10" rx="5"/></g>
+<path d="M190 108 H990 C1060 108 1092 160 1092 250 V390 C1092 480 1060 532 990 532 H190 C140 532 108 500 108 450 V190 C108 140 140 108 190 108 Z" fill="url(#body)" stroke="#334155" stroke-width="4"/>
+<path d="M1040 150 C1076 180 1084 230 1084 320 C1084 410 1076 460 1040 490" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<path d="M160 150 C126 180 118 230 118 320 C118 410 126 460 160 490" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<g fill="#fde68a" stroke="#b45309" stroke-width="2"><path d="M1050 126 q30 10 34 50 l-26 -6 z"/><path d="M1050 514 q30 -10 34 -50 l-26 6 z"/></g>
+<g fill="#fca5a5" stroke="#b91c1c" stroke-width="2"><rect x="112" y="128" width="20" height="48" rx="6"/><rect x="112" y="464" width="20" height="48" rx="6"/></g>
+<path d="M820 170 H1032 C1050 210 1056 260 1056 320 C1056 380 1050 430 1032 470 H820 Z" fill="#eef2f7" stroke="#64748b" stroke-width="2.5"/>
+<path d="M870 230 q60 90 0 180" fill="none" stroke="#cbd5e1" stroke-width="3"/><path d="M940 220 q40 100 0 200" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<path d="M720 196 L820 172 L820 468 L720 444 Z" fill="url(#glass)" stroke="#334155" stroke-width="2.5"/>
+<rect x="450" y="200" width="270" height="240" rx="18" fill="url(#roof)" stroke="#64748b" stroke-width="2.5"/>
+<path d="M360 180 L450 202 L450 438 L360 460 Z" fill="url(#glass)" stroke="#334155" stroke-width="2.5"/>
+<path d="M168 170 H360 V470 H168 C150 430 146 380 146 320 C146 260 150 210 168 170 Z" fill="#eef2f7" stroke="#64748b" stroke-width="2.5"/>
+<g stroke="#475569" stroke-width="2.5" fill="#f1f5f9">
+  <path d="M560 110 H760 L752 196 H560 Z"/><path d="M362 110 H560 V196 H368 Z"/>
+  <path d="M560 530 H760 L752 444 H560 Z"/><path d="M362 530 H560 V444 H368 Z"/>
+</g>
+<g fill="#8eaac6" stroke="#475569" stroke-width="1.5"><path d="M572 176 H740 L746 196 H572 Z"/><path d="M380 176 H548 V196 H384 Z"/><path d="M572 464 H740 L746 444 H572 Z"/><path d="M380 464 H548 V444 H384 Z"/></g>
+<g fill="#334155"><rect x="580" y="138" width="34" height="12" rx="6"/><rect x="384" y="138" width="34" height="12" rx="6"/><rect x="580" y="490" width="34" height="12" rx="6"/><rect x="384" y="490" width="34" height="12" rx="6"/></g>
+<g fill="#cbd5e1" stroke="#334155" stroke-width="2.5"><path d="M738 108 q8 -30 34 -26 q10 2 6 26 z"/><path d="M738 532 q8 30 34 26 q10 -2 6 -26 z"/></g>
+<g font-size="15" font-weight="700" fill="#475569" text-anchor="middle">
+  <text x="1150" y="326" transform="rotate(90 1150 320)">FRONT</text><text x="50" y="326" transform="rotate(-90 50 320)">REAR</text>
+  <text x="600" y="600">RIGHT SIDE</text>
+</g>
+<text x="1180" y="628" text-anchor="end" font-size="12" fill="#94a3b8">Demo drawing - not to scale</text>
+</svg>

@@ -1,0 +1,56 @@
+plugin pinPoint (
+    name: PinPoint
+    staticId: COM.HASHAAM.PINPOINT
+    type: region
+    component {
+        standardAttributes: [
+            regionSourceSupportsDifferentDataSources
+            pageItemsToSubmitAttr
+            noDataFoundMessageAttr
+            initJavascriptCodeAttr
+            regionColumns
+            escapeSpecialCharsColumnAttr
+        ]
+    }
+@@SOURCE@@    callbacks {
+        renderProcedureName: @@PREFIX@@render
+        ajaxProcedureName: @@PREFIX@@ajax
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#css/pinpoint#MIN#.css?v=@@VERSION@@
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#js/pinpoint#MIN#.js?v=@@VERSION@@
+    }
+    information {
+        version: @@VERSION@@
+        helpText:
+            ```
+            PinPoint shows an image or a PDF (all pages) and places pins and areas on it - a site plan with its units, a floor plan with its rooms, a car with its doors and handles. Areas are drawn right on the plan by the people you allow, and flags from your own data colour them: sold, reserved and available units, or the damage recorded on a car door.
+
+            The region query is the list of pins and areas: pick its ID column and either a Shape column (JSON {"type":"rect|ellipse|polygon|pin","points":[[x,y],...]}) or X and Y columns, all in percent of the page (0 to 100). Code, Label, Parent ID (sub-areas), Page, Color, Icon, Tooltip and Status are optional. The plan comes from a File Query (BLOB, MIME type, file name), a URL, or there is none (a blank board).
+
+            Flags: a Flags Query returns AREA (the area's Code), VALUE and, optionally, ID, COLOR, BADGE and TOOLTIP - from any table, e.g. the claims recorded for the car on the page. Flag Colors such as SOLD=#d93025; RESERVED=#f29900; *=#5f6368 colour them; the first value is the most serious. Flag Style fills, outlines, pulses, counts (badge) and marks the parent areas. A legend counts the values and filters by them.
+
+            Click, Double Click and Empty Spot Click set page items (Items to Set: P1_ID:ID, P1_X:X ...) or open a link built with the Link Builder (#COLUMN#, #FLAG_ID#, #FLAG_VALUE#, #X#, #Y#, #PAGE#). Links are prepared on the server from the region and flags queries. A dialog opened from PinPoint refreshes the flags when it closes.
+
+            Editing: users allowed by Editing Allowed When get Edit: draw pins, rectangles, ellipses and polygons, move and reshape them, label them (optionally from a Label List Query), nest sub-areas, undo and redo. Changes are saved to a table you name (the region query's column names), by your PL/SQL code (:PPT_ACTION, :PPT_ID, ...), or as JSON in a page item. The plug-in has no tables of its own.
+
+            No package and no tables to install. Requires APEX 26.1 or later. PDF files are shown with PDF.js (Apache-2.0), which is loaded only when a PDF is shown.
+
+            JavaScript: apex.region("<static id>").refresh() / fit() / zoomTo(idOrCode) / setPage(n) / setMode("edit"|"view") / getShapes() / getSelected() / select(id) / highlight([codes]) / showFlaggedOnly(true) / filterFlags(["SOLD"]) / search(text) / save() / isChanged() / setFile(fileOrUrl) / exportImage().
+            ```
+    }
+
+    standardAttributeConfig (
+        name: hasInitJavaScriptCodeAttribute
+    )
+
+    standardAttributeConfig (
+        name: regionSourceSupportsDifferentDataSources
+        validation {
+            required: true
+        }
+    )
+
+)

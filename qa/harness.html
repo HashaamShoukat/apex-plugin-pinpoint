@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinPoint harness</title>
+<link rel="stylesheet" href="/dist/css/pinpoint.css">
+<style>
+  body { margin: 0; padding: 16px; font: 14px/1.4 "Segoe UI", Arial, sans-serif; background: #f3f4f6; color: #1f2937;
+         --ut-palette-primary: #2563eb; --ut-palette-danger: #d93025; }
+  .t-Region { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0; }
+  .fa { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: currentColor; opacity: .55; }
+  /* Universal Theme (Core.min.css 26.1) - loaded after plug-in CSS, same specificity as a two-class plug-in rule */
+  .apex-icons-fontapex .fa { position: relative; }
+</style>
+<script src="/qa/mock-apex.js"></script>
+<script src="/dist/js/pinpoint.js"></script>
+</head>
+<body class="apex-icons-fontapex">
+<div id="R1" class="t-Region"><div id="R1_ppt"></div></div>
+<script>
+(function () {
+    var q = new URLSearchParams(location.search), name = q.get("case") || "car";
+    var CAR = { status: "claim", rank: ["MAJOR", "MINOR", "SCRATCH", "REPAIRED"],
+                colors: { MAJOR: ["#d93025"], MINOR: ["#f29900"], SCRATCH: ["#a142f4"], REPAIRED: ["#1e8e3e"] } };
+    var ST = { status: "STATUS", statusColor: "STATUS_COLOR", statusBg: "STATUS_BG", badge: "BADGE" };
+    var base = {
+        ajaxId: "AJAX", items: "", files: "/dist/", name: "Plan", fileSource: "SQL", hasFile: true,
+        roles: { id: "AREA_ID", code: "CODE", label: "LABEL", parent: "PARENT_ID", shape: "SHAPE", x: "X", y: "Y", page: "PAGE_NO", color: "COLOR", icon: "ICON", tooltip: "INFO" },
+        statusStyle: "FILL:BADGE:PARENT", click: "NONE", dblClick: "NONE", spotClick: "NONE",
+        setItems: "", link: false, spotLink: false, canEdit: false, saveTo: "TABLE", saveItem: null,
+        shapes: "PIN:RECT:ELLIPSE:POLYGON", labelList: false, startIn: "VIEW", height: 520, showAreas: "ALWAYS", showLabels: "HOVER",
+        pinStyle: "PIN", pinSize: 30, color: null, toolbar: "SEARCH:PAGES:ZOOM:FIT:LEGEND:STATUS:FULLSCREEN:EXPORT", tooltip: null,
+        wheel: "ZOOM", noData: "No areas yet."
+    };
+    var cases = {
+        car: [Object.assign({ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", claim: "CLM-1001", canEdit: true,
+                labels: [["Hood", "Hood"], ["Fender", "Fender"], ["Door handle", "Door handle"]] }, CAR),
+              { name: "Car", roles: Object.assign({}, base.roles, ST, { tooltip: "DETAILS" }), click: "LINK", link: true, canEdit: true, labelList: true }],
+        carItems: [Object.assign({ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", claim: "CLM-1001" }, CAR),
+              { name: "Car", roles: Object.assign({}, base.roles, ST), click: "ITEMS", dblClick: "LINK", link: true, setItems: "P1_AREA:CODE,P1_LABEL:PATH,P1_FLAG:STATUS,P1_N:BADGE" }],
+        site: [{ file: "SITE", fileUrl: "/demo/files/site-plan.svg", status: "plain", rank: ["AVAILABLE", "RESERVED", "SOLD", "VACANT"],
+                colors: { AVAILABLE: ["#188038", "#ceead6"], RESERVED: ["#f29900", "#feefc3"], SOLD: ["#d93025", "#fad2cf"] } },
+              { name: "Site plan", fileSource: "URL", roles: Object.assign({}, base.roles, ST, { shape: null }),
+                statusStyle: "FILL", click: "ITEMS",
+                setItems: "P1_UNIT:CODE,P1_STATUS:STATUS", spotClick: "ITEMS", showLabels: "NONE",
+                tooltip: "<b>#LABEL#</b><br>#INFO# - #STATUS#" }],
+        floor: [{ file: "FLOOR", fileKey: "floor-plan.pdf", mime: "application/pdf", status: "plain", canEdit: true, rank: ["OCCUPIED", "MAINTENANCE", "FREE"],
+                colors: { OCCUPIED: ["#d93025", "#fad2cf"], MAINTENANCE: ["#f29900"], FREE: ["#1e8e3e"] } },
+              { name: "Floor plan", roles: Object.assign({}, base.roles, ST),
+                click: "ITEMS", spotClick: "ITEMS", setItems: "P1_ROOM:CODE,P1_X:X,P1_Y:Y,P1_PAGE:PAGE", canEdit: true, showLabels: "ALWAYS" }],
+        floorNoPage: [{ file: "FLOOR", fileKey: "floor-plan.pdf", mime: "application/pdf", status: "plain", canEdit: true, rank: ["OCCUPIED", "MAINTENANCE", "FREE"],
+                colors: { OCCUPIED: ["#d93025", "#fad2cf"] } },
+              { name: "Floor plan", roles: Object.assign({}, base.roles, ST, { page: null }), canEdit: true }],
+        floorLost: [{ file: "FLOOR", fileKey: "floor-plan.pdf", mime: "application/pdf", status: "plain", canEdit: true, rank: ["OCCUPIED", "MAINTENANCE", "FREE"],
+                colors: { OCCUPIED: ["#d93025", "#fad2cf"] },
+                extra: [{ AREA_ID: 901, PARENT_ID: null, CODE: "X-OLD", LABEL: "Old annex", SHAPE: "{\"type\":\"rect\",\"points\":[[5,5],[15,15]]}", X: 10, Y: 10, PAGE_NO: 5 },
+                        { AREA_ID: 902, PARENT_ID: 903, CODE: "LOOP-A", LABEL: "Loop A", SHAPE: "{\"type\":\"rect\",\"points\":[[80,80],[90,90]]}", X: 85, Y: 85, PAGE_NO: 1 },
+                        { AREA_ID: 903, PARENT_ID: 902, CODE: "LOOP-B", LABEL: "Loop B", SHAPE: "{\"type\":\"rect\",\"points\":[[82,82],[88,88]]}", X: 85, Y: 85, PAGE_NO: 1 }] },
+              { name: "Floor plan", roles: Object.assign({}, base.roles, ST), canEdit: true }],
+        item: [{ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", canEdit: true },
+              { name: "Car", canEdit: true, saveTo: "ITEM", saveItem: "P1_JSON", startIn: "EDIT" }],
+        blank: [{ file: "NONE", canEdit: true }, { name: "Blank", hasFile: false, fileSource: "NONE", canEdit: true, shapes: "PIN" }],
+        nofile: [{ file: "CAR" }, { name: "Nothing" }],
+        carPlace: [Object.assign({ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", claim: "CLM-1001", canEdit: true,
+                extra: [{ AREA_ID: 900, PARENT_ID: null, CODE: "SPARE", LABEL: "Spare wheel", SHAPE: null, X: null, Y: null, PAGE_NO: 1 }] }, CAR),
+              { name: "Car", roles: Object.assign({}, base.roles, ST), canEdit: true }],
+        carNoEdit: [Object.assign({ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", claim: "CLM-1001" }, CAR),
+              { name: "Car", roles: Object.assign({}, base.roles, ST), canEdit: true }],
+        carEllipse: [{ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", canEdit: true },
+              { name: "Car", canEdit: true, shapes: "PIN:ELLIPSE", startIn: "EDIT" }],
+        download: [{ file: "FLOOR", fileUrl: "/qa/download", status: "plain" }, { name: "Floor plan", fileSource: "URL" }],
+        broken: [{ file: "CAR", fileKey: "car.svg", mime: "image/svg+xml", failOn: "DATA" }, { name: "Broken" }]
+    };
+    var c = cases[name];
+    fetch("/demo/seed.json").then(function (r) { return r.json(); }).then(function (seed) {
+        PPT_SETUP(seed, c[0]);
+        var cfg = Object.assign({}, base, c[1], JSON.parse(q.get("cfg") || "{}"));
+        if (q.get("height")) { cfg.height = +q.get("height"); }
+        window.PPT_CFG = cfg;
+        window.PPT = pinPoint.init("R1", cfg);
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+event pinpoint_change (
+    name: Areas Changed
+)
+
+event pinpoint_click (
+    name: Area Click
+)
+
+event pinpoint_dblclick (
+    name: Area Double Click
+)
+
+event pinpoint_filter (
+    name: Filter Changed
+)
+
+event pinpoint_load (
+    name: Loaded
+)
+
+event pinpoint_mode_change (
+    name: Mode Changed
+)
+
+event pinpoint_page_change (
+    name: Page Changed
+)
+
+event pinpoint_save (
+    name: Areas Saved
+)
+
+event pinpoint_select (
+    name: Area Selected
+)
+
+event pinpoint_spot_click (
+    name: Empty Spot Click
+)

@@ -1,0 +1,30 @@
+{
+  "name" : "PinPoint",
+  "version" : "1.0.0",
+  "description" : "Pins and drawn areas on any picture or PDF (site plans, floor plans, vehicle diagrams), coloured by a status from your own data: status, colour, background and badge are columns of the region query. Sub-areas, a filtering legend, click actions with Link Builder links, editing in the browser (save to a table, PL/SQL or a page item, with a server-side condition), zoom, search, full screen, PNG export. No tables to install.",
+  "keywords" : ["floor plan", "site plan", "image map", "hotspot", "pins", "pdf", "annotation", "region"],
+  "homepage" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint",
+  "bugs" : {
+    "url" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint/issues"
+  },
+  "license" : "MIT",
+  "commercial" : "No",
+  "author" : {
+    "name" : "Hashaam Shoukat",
+    "url" : "https://github.com/HashaamShoukat"
+  },
+  "repository" : {
+    "type" : "git",
+    "url" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint.git"
+  },
+  "oracle" : {
+    "versions" : ["19.0.0", "21.0.0", "23.0.0"],
+    "apex" : {
+      "versions" : ["26.1.0"],
+      "plugin" : {
+        "internalName" : "COM.HASHAAM.PINPOINT",
+        "type" : "region"
+      }
+    }
+  }
+}
