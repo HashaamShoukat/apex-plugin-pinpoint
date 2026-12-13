@@ -2,6 +2,8 @@
 
 A region plug-in that puts **pins and drawn areas on any picture or PDF**, such as a site plan, a floor plan, a vehicle diagram or a machine, and colours them by a **status from your own data**: sold units, damaged panels, booked rooms.
 
+![Site plan: every villa is a pin coloured by its sales status, with a tooltip and a legend that counts and filters](docs/images/site-plan.png)
+
 - **Plans:** PNG, JPEG, GIF, WebP, SVG and PDF, with every PDF page. The plan comes from a BLOB query or a URL, or you can use a blank board.
 - **Areas:** pins, rectangles, ellipses and polygons. Areas can contain **sub-areas** (a door handle inside a door). A click hits the smallest area under the pointer.
 - **Status:** the status, its colour, a background (fill) and a badge are columns of the region query. A legend counts the values and filters by them, and a parent area is marked when one of its sub-areas has a status.
@@ -11,6 +13,16 @@ A region plug-in that puts **pins and drawn areas on any picture or PDF**, such 
 - **No tables of its own:** import the plug-in and use it. PL/SQL is embedded, and an optional package version is in `db/`.
 
 Requires APEX 26.1 or later. The texts are English and can be changed with the Initialization JavaScript Function.
+
+## Screenshots
+
+| Vehicle damage: drawn panels with sub-areas (handles, mirrors), coloured by the worst damage of a claim | A two-page PDF floor plan, coloured by today's room bookings |
+|---|---|
+| ![Vehicle damage](docs/images/vehicle-damage.png) | ![PDF floor plan](docs/images/floor-plan-pdf.png) |
+| **Edit mode:** draw pins, rectangles, ellipses and polygons, then move, resize, nest and label them | **Phone:** the toolbar wraps, one finger scrolls the page and two fingers zoom |
+| ![Edit mode](docs/images/edit-mode.png) | ![Phone layout](docs/images/phone.png) |
+
+All plans and data in the pictures are invented demo material from `demo/`.
 
 ## Install
 
