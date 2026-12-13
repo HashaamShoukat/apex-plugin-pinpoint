@@ -5,6 +5,7 @@
 - First version: a region plug-in with pins and drawn areas on images and PDFs (PDF.js 6.4.299, loaded on demand).
 - Areas can contain sub-areas. Areas can be edited in the browser and saved to a table, to your PL/SQL code or to a page item.
 - Click, double-click and empty-spot actions set page items or open Link Builder links.
+- `plugin/region_type_plugin_com_hashaam_pinpoint.sql`: the plug-in as an APEX export for Shared Components › Plug-ins (needs `db/pinpoint_pkg.sql`).
 - Status, Status Color, Status Background and Badge are columns of the region query. There is a legend with filters, and parent areas are marked.
 - Editing can be off, always on, or allowed only when a condition is true: an authorization scheme, a PL/SQL function body, a query that returns rows, Item = Value, Item Is In List, or Item Is Not Null.
 - The JavaScript API includes `zoomTo` for one area or a list of areas, `filterStatus`, `showStatusOnly` and `getStatusCounts`.

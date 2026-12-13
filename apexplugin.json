@@ -5,12 +5,14 @@
   "keywords" : ["floor plan", "site plan", "image map", "hotspot", "pins", "pdf", "annotation", "region"],
   "homepage" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint",
   "bugs" : {
-    "url" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint/issues"
+    "url" : "https://github.com/HashaamShoukat/apex-plugin-pinpoint/issues",
+    "email" : "hashaam.shoukat@gmail.com"
   },
   "license" : "MIT",
   "commercial" : "No",
   "author" : {
     "name" : "Hashaam Shoukat",
+    "email" : "hashaam.shoukat@gmail.com",
     "url" : "https://github.com/HashaamShoukat"
   },
   "repository" : {
@@ -23,7 +25,9 @@
       "versions" : ["26.1.0"],
       "plugin" : {
         "internalName" : "COM.HASHAAM.PINPOINT",
-        "type" : "region"
+        "type" : "region",
+        "demo" : "https://oracleapex.com/ords/r/hashaam-admin/apex-plugins-by-hbs/pinpoint",
+        "previewImage" : "https://raw.githubusercontent.com/HashaamShoukat/apex-plugin-pinpoint/main/docs/images/site-plan.png"
       }
     }
   }

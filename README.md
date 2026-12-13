@@ -4,13 +4,15 @@ A region plug-in that puts **pins and drawn areas on any picture or PDF**, such 
 
 ![Site plan: every villa is a pin coloured by its sales status, with a tooltip and a legend that counts and filters](docs/images/site-plan.png)
 
+**[Live demo](https://oracleapex.com/ords/r/hashaam-admin/apex-plugins-by-hbs/pinpoint)** (demo / Demo@2026) · [Install](#install) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/HashaamShoukat/apex-plugin-pinpoint/issues)
+
 - **Plans:** PNG, JPEG, GIF, WebP, SVG and PDF, with every PDF page. The plan comes from a BLOB query or a URL, or you can use a blank board.
 - **Areas:** pins, rectangles, ellipses and polygons. Areas can contain **sub-areas** (a door handle inside a door). A click hits the smallest area under the pointer.
 - **Status:** the status, its colour, a background (fill) and a badge are columns of the region query. A legend counts the values and filters by them, and a parent area is marked when one of its sub-areas has a status.
 - **Actions:** click, double-click and empty-spot click can set page items or open a **Link Builder** link. A modal page opens as a dialog, and the region refreshes when it closes.
 - **Editing in the browser:** draw, move, resize, nest, label, undo and redo. Changes save to a table, to your PL/SQL code or to a page item as JSON. Editing can be off, on, or allowed only when a server-side condition is true.
 - **Navigation:** zoom with the wheel, pinch, buttons or keyboard. On a phone, one finger scrolls the page while the whole plan is in view; two fingers zoom and move the plan. The areas are one Tab stop, and the arrow keys go from area to area. Search has a match count, previous/next buttons and a clear button (Enter and Shift+Enter work too). There is also full screen (on iPhone the region fills the window) and a PNG download. A region narrower than 640 px gets the phone layout, also on a desktop.
-- **No tables of its own:** import the plug-in and use it. PL/SQL is embedded, and an optional package version is in `db/`.
+- **No tables of its own:** one package in `db/` (or the APEXlang version with the PL/SQL embedded), then import the plug-in.
 
 Requires APEX 26.1 or later. The texts are English and can be changed with the Initialization JavaScript Function.
 
@@ -26,8 +28,12 @@ All plans and data in the pictures are invented demo material from `demo/`.
 
 ## Install
 
-1. Import `dist/plugin.apx` together with `dist/custom-attributes.apx`, `dist/attribute-groups.apx`, `dist/events.apx` and `dist/static-files.apx`, plus the files under `dist/css`, `dist/js` and `dist/pdfjs`, into your application's `shared-components/plugins/region/pinPoint/` folder. To write all of this straight into an APEXlang application folder, run `APEX_APP_DIR=<app folder> node build.mjs` (add `APEX_APP_PKG=1` to write the package version that calls `PINPOINT_PKG`).
-2. Optional: run `db/pinpoint_pkg.sql` in the parsing schema and use `dist/plugin-pkg.apx` instead. The PL/SQL is then compiled once, not on every request.
+1. **Package.** As the application's parsing schema run `@db/pinpoint_pkg.sql`. It creates `PINPOINT_PKG`, the plug-in's render and Ajax callbacks, compiled once instead of on every request. Safe to run again.
+2. **Plug-in.** Import `plugin/region_type_plugin_com_hashaam_pinpoint.sql` under Shared Components › Plug-ins (also attached to the [release](https://github.com/HashaamShoukat/apex-plugin-pinpoint/releases)).
+
+Then add a region of type **PinPoint**.
+
+**APEXlang applications:** `dist/plugin.apx` (PL/SQL embedded, no package needed) or `dist/plugin-pkg.apx` (calls `PINPOINT_PKG`), with `dist/custom-attributes.apx`, `dist/attribute-groups.apx`, `dist/events.apx`, `dist/static-files.apx` and the files under `dist/css`, `dist/js` and `dist/pdfjs`, go into the application's `shared-components/plugins/region/pinPoint/` folder. `APEX_APP_DIR=<app folder> node build.mjs` writes all of it there (add `APEX_APP_PKG=1` for the package version).
 
 ## Quick start
 
