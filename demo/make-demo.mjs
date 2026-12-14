@@ -2,7 +2,8 @@
 //   demo/files/car.svg          top view of a car for damage claims (areas with sub-areas: doors > handles, mirrors)
 //   demo/files/site-plan.svg    a residential community with villa plots (pins: units with a status)
 //   demo/files/floor-plan.pdf   an office, two floors (rooms as rectangles and polygons, page 1 and 2)
-//   demo/seed.json              areas (percent of the page) and results (flags) for the three files
+//   demo/files/office-plan.svg  a furnished office floor (rooms as rectangles, desks as pins) for desk and room booking
+//   demo/seed.json              areas (percent of the page) and results (flags) for the four files
 //   node demo/make-demo.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 import zlib from "node:zlib";
@@ -268,6 +269,178 @@ ${g}
     room("F-PB1", "OCCUPIED", "Call - 20 min");
     room("F-PB2", "FREE", "Free");
     room("F-MG1", "OCCUPIED", "In office");
+}
+
+// ------------------------------------------------------------------------------------------------ office plan (furnished)
+{
+    const W = 1400, H = 1010, OY = 30; // the building is drawn 30 px lower, under the title
+    const P = (x, y) => [x / W * 100, (y + OY) / H * 100];
+    const n = v => Math.round(v * 10) / 10;
+    // furniture (top view); a chair's back is at the top when a = 0 (it faces down)
+    const chair = (x, y, a = 0) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${a})"><rect x="-11" y="-10" width="22" height="21" rx="7" fill="#59606b"/><rect x="-13" y="-15" width="26" height="8" rx="4" fill="#2f343b"/></g>`;
+    const stool = (x, y) => `<circle cx="${x}" cy="${y}" r="10" fill="#6b5a48"/><circle cx="${x}" cy="${y}" r="6.5" fill="#8b7660"/>`;
+    const plant = (x, y, r = 16) => `<g transform="translate(${x} ${y})"><circle r="${r * .72}" fill="#8a6d4f"/><circle r="${r}" fill="#4f8a3c" opacity=".9"/>`
+        + `<circle cx="${-r * .35}" cy="${-r * .3}" r="${r * .55}" fill="#6aa84f"/><circle cx="${r * .4}" cy="${r * .25}" r="${r * .5}" fill="#5c9a45"/><circle cx="${r * .1}" cy="${-r * .1}" r="${r * .3}" fill="#86c06a"/></g>`;
+    const desk = (x, y, w, h, mon) => {   // mon: monitor edge "t" or "b"
+        const my = mon === "t" ? y + 5 : y + h - 11;
+        const ky = mon === "t" ? y + 22 : y + h - 30;
+        return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#f4f1ea" stroke="#b9ad98" stroke-width="1.5"/>`
+             + `<rect x="${x + w / 2 - 17}" y="${my}" width="34" height="6" rx="2" fill="#2b2f36"/>`
+             + `<rect x="${x + w / 2 - 14}" y="${ky}" width="28" height="8" rx="2" fill="#d5d9de" stroke="#a9b0b8" stroke-width=".8"/>`
+             + `<circle cx="${x + w / 2 + 22}" cy="${ky + 4}" r="3" fill="#a9b0b8"/>`;
+    };
+    const sofa = (x, y, w, h, a = 0) => `<g transform="rotate(${a} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#a59d90"/>`
+        + `<rect x="${x + 8}" y="${y + 12}" width="${w - 16}" height="${h - 16}" rx="6" fill="#c8c0b3"/>`
+        + Array.from({ length: Math.max(1, Math.round(w / 70)) }, (_, i, l, k = Math.max(1, Math.round(w / 70))) => { const cw = (w - 16) / k; return `<rect x="${n(x + 8 + i * cw + 2)}" y="${y + 14}" width="${n(cw - 4)}" height="${h - 20}" rx="5" fill="#d6cfc3"/>`; }).join("")
+        + `</g>`;
+    const armchair = (x, y, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-22" y="-20" width="44" height="40" rx="9" fill="#5f7f99"/><rect x="-15" y="-10" width="30" height="27" rx="6" fill="#86a3bb"/></g>`;
+    const label = (x, y, t, size = 15) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="600" fill="#374151" stroke="#fff" stroke-width="4" stroke-opacity=".85" paint-order="stroke">${t}</text>`;
+
+    let f = "";   // furniture
+    // ---- Executive Office 60-380 x 120-400 (y below are building coordinates, 90-950 on the plan)
+    f += `<rect x="96" y="98" width="230" height="16" rx="2" fill="#8b6a4a"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${102 + i * 28}" y="101" width="${10 + (i % 3) * 4}" height="10" fill="${["#5b7896", "#b45309", "#4f8a3c", "#7c3aed"][i % 4]}" opacity=".6"/>`).join("");
+    f += `<rect x="135" y="160" width="170" height="64" rx="4" fill="#9b7653" stroke="#6f5238" stroke-width="1.5"/><rect x="200" y="200" width="40" height="7" rx="2" fill="#2b2f36"/>`
+       + `<rect x="150" y="172" width="30" height="20" rx="2" fill="#efe6d6"/>` + chair(220, 142, 0);
+    f += chair(190, 252, 180) + chair(250, 252, 180);
+    f += sofa(80, 300, 150, 48) + `<rect x="250" y="312" width="56" height="34" rx="4" fill="#d9c7a8" stroke="#b9a282"/>` + plant(350, 130, 15) + plant(350, 340, 13);
+    // ---- Open Workspace 380-1000 x 90-580: four clusters of four desks
+    const deskSpots = [];
+    [[545, 235], [835, 235], [545, 455], [835, 455]].forEach(([cx, cy]) => {
+        f += `<rect x="${cx - 80}" y="${cy - 2}" width="160" height="4" fill="#8f9aa6"/>`;
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+            const x = sx < 0 ? cx - 80 : cx + 2, y = sy < 0 ? cy - 50 : cy + 2;
+            f += desk(x, y, 78, 48, sy < 0 ? "b" : "t");
+            f += sy < 0 ? chair(x + 39, y - 16, 0) : chair(x + 39, y + 64, 180);
+            deskSpots.push([x + 39, y + 24]);
+        });
+    });
+    f += plant(410, 125) + plant(965, 125) + plant(410, 545, 14) + plant(965, 545, 14);
+    f += `<rect x="676" y="104" width="48" height="34" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><rect x="684" y="110" width="32" height="8" fill="#6b7280"/>`;  // printer
+    // ---- Conference Room 1000-1340 x 90-420
+    f += `<rect x="1118" y="150" width="106" height="220" rx="12" fill="#a07a55" stroke="#6f5238" stroke-width="2"/><rect x="1128" y="160" width="86" height="200" rx="8" fill="#b48a60"/>`;
+    [175, 225, 275, 325].forEach(y => { f += chair(1100, y, -90) + chair(1242, y, 90); });
+    f += chair(1171, 128, 0) + chair(1171, 392, 180);
+    f += `<rect x="1323" y="190" width="8" height="140" rx="2" fill="#1f2937"/><rect x="1030" y="98" width="110" height="6" fill="#e5e7eb" stroke="#9ca3af"/>` + plant(1030, 395, 14);
+    // ---- Phone booths 1000-1170 and 1170-1340 x 420-580
+    f += armchair(1060, 490, 90) + `<circle cx="1120" cy="470" r="15" fill="#d9c7a8" stroke="#b9a282"/>` + plant(1140, 545, 11);
+    f += armchair(1230, 490, 90) + `<circle cx="1290" cy="470" r="15" fill="#d9c7a8" stroke="#b9a282"/>` + plant(1310, 545, 11);
+    // ---- Kitchen 60-380 x 370-650
+    f += `<rect x="68" y="378" width="44" height="262" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>`
+       + `<rect x="74" y="420" width="32" height="44" rx="6" fill="#cbd5e1" stroke="#64748b"/><circle cx="90" cy="442" r="3" fill="#64748b"/>`
+       + [520, 548].map(y => `<circle cx="84" cy="${y}" r="9" fill="none" stroke="#44403c" stroke-width="2"/><circle cx="100" cy="${y}" r="7" fill="none" stroke="#44403c" stroke-width="2"/>`).join("")
+       + `<rect x="68" y="590" width="50" height="50" fill="#d6d3d1" stroke="#78716c"/><path d="M73 615H113" stroke="#78716c"/>`
+       + `<rect x="190" y="440" width="70" height="150" rx="6" fill="#fafaf9" stroke="#a8a29e" stroke-width="2"/><circle cx="225" cy="480" r="10" fill="#f59e0b" opacity=".85"/><circle cx="225" cy="480" r="4" fill="#fde68a"/>`
+       + [460, 505, 550].map(y => stool(282, y + 8)).join("") + `<rect x="300" y="380" width="70" height="26" rx="3" fill="#8b6a4a"/>` + plant(345, 620, 14);
+    // ---- Lounge 60-380 x 650-950
+    f += `<rect x="105" y="705" width="235" height="190" rx="12" fill="#9fb0c1" opacity=".55"/>`
+       + sofa(115, 885, 215, 52) + armchair(105, 790, 90).replace("#5f7f99", "#8c7a68").replace("#86a3bb", "#b5a28e") + armchair(345, 790, -90).replace("#5f7f99", "#8c7a68").replace("#86a3bb", "#b5a28e")
+       + `<rect x="175" y="770" width="100" height="56" rx="8" fill="#d9c7a8" stroke="#b9a282" stroke-width="1.5"/><circle cx="225" cy="798" r="8" fill="#4f8a3c" opacity=".8"/>`
+       + plant(90, 680, 14) + plant(355, 925, 13);
+    // ---- Reception 380-600 x 680-950 (counter towards the lobby)
+    f += `<path d="M560 730 H586 V890 H560 Z" fill="#9b7653" stroke="#6f5238" stroke-width="1.5"/><path d="M500 730 H560 V752 H500 Z" fill="#9b7653" stroke="#6f5238" stroke-width="1.5"/>`
+       + `<rect x="566" y="790" width="7" height="34" rx="2" fill="#2b2f36"/>` + chair(538, 808, 90) + `<rect x="392" y="860" width="48" height="80" fill="#d6d3d1" stroke="#a8a29e"/>` + plant(410, 710, 13);
+    // ---- Lobby 600-820 x 580-950, corridor 380-1340 x 580-680
+    f += armchair(790, 770, -90) + armchair(790, 830, -90) + `<circle cx="790" cy="800" r="9" fill="#d9c7a8"/>` + plant(640, 920, 14) + plant(780, 920, 14) + plant(1320, 600, 13);
+    f += `<rect x="665" y="912" width="90" height="28" rx="3" fill="#aab3bc" opacity=".75"/><text x="710" y="931" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="2">ENTRANCE</text>`;
+    // ---- Huddle Room 820-1090 x 680-950
+    f += `<circle cx="955" cy="800" r="48" fill="#b48a60" stroke="#6f5238" stroke-width="2"/>` + chair(955, 736, 0) + chair(955, 864, 180) + chair(891, 800, -90) + chair(1019, 800, 90)
+       + sofa(870, 900, 170, 40) + `<rect x="1076" y="760" width="7" height="90" rx="2" fill="#1f2937"/>` + plant(845, 705, 12);
+    // ---- Restroom 1090-1340 x 680-820, Storage 1090-1340 x 820-950
+    f += [1200, 1260].map(x => `<rect x="${x - 2}" y="${746}" width="4" height="70" fill="#94a3b8"/>`).join("")
+       + [1229, 1291].map(x => `<rect x="${x - 13}" y="796" width="26" height="14" rx="3" fill="#f8fafc" stroke="#94a3b8"/><ellipse cx="${x}" cy="784" rx="12" ry="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>`).join("")
+       + `<rect x="1098" y="740" width="34" height="74" rx="3" fill="#e7e5e4" stroke="#a8a29e"/>` + [760, 794].map(y => `<ellipse cx="1115" cy="${y}" rx="10" ry="8" fill="#f8fafc" stroke="#94a3b8"/>`).join("");
+    f += [[1150, 832, 180, 22], [1318, 840, 16, 100], [1150, 920, 160, 22]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c8b79e" stroke="#8b7660"/>`).join("")
+       + [[1160, 835], [1196, 836], [1240, 834], [1290, 836], [1176, 924], [1226, 923], [1270, 925]].map(([x, y]) => `<rect x="${x}" y="${y}" width="22" height="16" fill="#d9b98c" stroke="#a6845a"/>`).join("");
+
+    // walls: [x1, y1, x2, y2] interior (8 px), the outer wall (16 px) has gaps for the entrance; doors leave gaps
+    const inner = [
+        [380, 90, 380, 300], [380, 345, 380, 595], [380, 640, 380, 950],
+        [60, 370, 380, 370], [60, 650, 200, 650], [300, 650, 380, 650],
+        [380, 580, 640, 580], [780, 580, 1000, 580],
+        [1000, 420, 1000, 580], [1000, 420, 1340, 420], [1170, 420, 1170, 580],
+        [1000, 580, 1060, 580], [1100, 580, 1230, 580], [1270, 580, 1340, 580],
+        [380, 680, 480, 680], [520, 680, 600, 680], [600, 680, 600, 730], [600, 890, 600, 950],
+        [820, 680, 860, 680], [900, 680, 1090, 680], [820, 680, 820, 950],
+        [1090, 680, 1110, 680], [1150, 680, 1340, 680], [1090, 680, 1090, 860], [1090, 900, 1090, 950], [1090, 820, 1340, 820]
+    ];
+    const outer = [[60, 90, 1340, 90], [1340, 90, 1340, 950], [1340, 950, 760, 950], [660, 950, 60, 950], [60, 950, 60, 90]];
+    const glass = [[1000, 90, 1000, 365], [1000, 410, 1000, 420]];   // conference room glass wall, door at 365-410
+    const windows = [[130, 90, 300, 90], [440, 90, 620, 90], [780, 90, 940, 90], [1070, 90, 1270, 90], [60, 160, 60, 310], [60, 430, 60, 590], [60, 700, 60, 900],
+                     [1340, 150, 1340, 360], [120, 950, 330, 950], [420, 950, 560, 950], [860, 950, 1050, 950]];
+    const doors = [[380, 300, 45, "v", 1], [380, 595, 45, "v", 1], [200, 650, 100, "h", 0], [640, 580, 140, "h", 0], [1000, 365, 45, "v", -1],
+                   [1060, 580, 40, "h", -1], [1230, 580, 40, "h", -1], [480, 680, 40, "h", 1], [860, 680, 40, "h", 1], [1110, 680, 40, "h", 1], [1090, 860, 40, "v", 1]];
+    const seg = ([a, b, c, d]) => `M${a} ${b}L${c} ${d}`;
+    let w = "";
+    w += `<path d="${inner.map(seg).join("")}" stroke="#3b3f46" stroke-width="8" stroke-linecap="square"/>`;
+    w += `<path d="${glass.map(seg).join("")}" stroke="#8fb3cf" stroke-width="6"/><path d="${glass.map(seg).join("")}" stroke="#e8f2fa" stroke-width="2"/>`;
+    w += `<path d="${outer.map(seg).join("")}" stroke="#2b2f36" stroke-width="16" stroke-linecap="square" fill="none"/>`;
+    w += `<path d="${windows.map(seg).join("")}" stroke="#dbeaf6" stroke-width="10"/><path d="${windows.map(seg).join("")}" stroke="#7fa7c6" stroke-width="2"/>`;
+    // door leaves with swing arcs (only for single doors of 40-45 px)
+    doors.forEach(([x, y, len, o, s]) => {
+        if (len > 50 || !s) { return; }
+        if (o === "v") { w += `<path d="M${x} ${y}L${x + s * len} ${y}" stroke="#6b7280" stroke-width="2"/><path d="M${x + s * len} ${y}A${len} ${len} 0 0 ${s > 0 ? 1 : 0} ${x} ${y + len}" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3"/>`; }
+        else { w += `<path d="M${x} ${y}L${x} ${y + s * len}" stroke="#6b7280" stroke-width="2"/><path d="M${x} ${y + s * len}A${len} ${len} 0 0 ${s > 0 ? 0 : 1} ${x + len} ${y}" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3"/>`; }
+    });
+    w += `<path d="M660 950H710M760 950H710" stroke="#7fa7c6" stroke-width="5"/>`;   // glass entrance doors
+
+    const rooms = [   // code, label, rect, floor, label spot, status details
+        ["R-EXEC", "Executive Office", [60, 90, 380, 370], "wood", [220, 290]],
+        ["R-CONF", "Conference Room", [1000, 90, 1340, 420], "carpet", [1170, 410]],
+        ["R-PB1", "Phone Booth 1", [1000, 420, 1170, 580], "carpet2", [1085, 445]],
+        ["R-PB2", "Phone Booth 2", [1170, 420, 1340, 580], "carpet2", [1255, 445]],
+        ["R-KIT", "Kitchen", [60, 370, 380, 650], "tile", [290, 630]],
+        ["R-LNG", "Lounge", [60, 650, 380, 950], "wood", [225, 700]],
+        ["R-REC", "Reception", [380, 680, 600, 950], "wood", [470, 810]],
+        ["R-HUD", "Huddle Room", [820, 680, 1090, 950], "wood", [955, 715]],
+        ["R-WC", "Restrooms", [1090, 680, 1340, 820], "tile", [1215, 720]],
+        ["R-STO", "Storage", [1090, 820, 1340, 950], "plain", [1215, 885]]
+    ];
+    const floorFill = { wood: "url(#wood)", carpet: "url(#carpet)", carpet2: "#c3cad2", tile: "url(#tile)", plain: "#dedcd6" };
+    let fl = `<rect x="60" y="90" width="1280" height="860" fill="#e3e5e7"/><rect x="380" y="90" width="620" height="490" fill="url(#wood)"/>`;
+    rooms.forEach(([, , r, kind]) => { fl += `<rect x="${r[0]}" y="${r[1]}" width="${r[2] - r[0]}" height="${r[3] - r[1]}" fill="${floorFill[kind]}"/>`; });
+    const labels = rooms.map(([, t, , , [x, y]]) => label(x, y, t)).join("") + label(690, 330, "Open Workspace", 17) + label(710, 650, "Lobby");
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <pattern id="wood" width="160" height="28" patternUnits="userSpaceOnUse"><rect width="160" height="28" fill="#ecdcc2"/><rect y="14" width="160" height="14" fill="#e6d4b7"/><path d="M0 .5H160M0 14.5H160M62 0V14M138 14V28" stroke="#d7c2a1" stroke-width="1"/></pattern>
+  <pattern id="tile" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#eef0f2"/><path d="M28 .5H.5V28" fill="none" stroke="#d2d7dc" stroke-width="1"/></pattern>
+  <pattern id="carpet" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#c9cfd6"/><circle cx="2.5" cy="2.5" r="1" fill="#bdc4cc"/><circle cx="7.5" cy="7.5" r="1" fill="#d3d8de"/></pattern>
+</defs>
+<rect width="${W}" height="${H}" fill="#f7f8f9"/>
+<text x="60" y="44" font-size="24" font-weight="700" fill="#1f2937">Cedar Court Offices - level 3</text>
+<text x="60" y="70" font-size="14" fill="#6b7280">Demo floor plan, invented office. Desks and rooms can be booked.</text>
+<g transform="translate(1300 46)"><circle r="24" fill="#fff" stroke="#9aa1ab"/><path d="M0 -18 L7 5 L0 1 L-7 5 Z" fill="#d93025"/><text y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">N</text></g>
+<g transform="translate(0 ${OY})">
+${fl}
+${f}
+${w}
+${labels}
+</g>
+<text x="1340" y="${H - 8}" text-anchor="end" font-size="12" fill="#9ca3af">Demo plan - not to scale</text>
+</svg>`;
+    writeFileSync(new URL("office-plan.svg", out), svg);
+
+    const F = "OFFICE";
+    const roomInfo = { "R-EXEC": "Private office - 1 desk, 2 guests", "R-CONF": "12 seats - screen, whiteboard", "R-PB1": "1 seat - calls", "R-PB2": "1 seat - calls",
+                       "R-KIT": "Kitchen and coffee bar", "R-LNG": "8 seats - informal", "R-HUD": "4 seats - screen" };
+    // only the rooms that are booked or cleaned are areas (not reception, restrooms, storage)
+    rooms.filter(([code]) => roomInfo[code]).forEach(([code, lbl, r]) => area(F, code, lbl, null, { type: "rect", points: [P(r[0], r[1]), P(r[2], r[3])] }, { info: roomInfo[code] }));
+    deskSpots.forEach(([x, y], i) => {
+        const no = String(i + 1).padStart(2, "0");
+        area(F, "D-" + no, "Desk " + no, null, { type: "pin", points: [P(x, y)] }, { icon: "DOT", info: i % 4 === 3 ? "Standing desk - 2 screens" : "Hot desk - 2 screens" });
+    });
+    const book = (code, status, details) => results.push({ file: F, key: null, code, status, details, amount: null });
+    book("R-CONF", "BOOKED", "Quarterly review - until 12:00");
+    book("R-EXEC", "BOOKED", "Director - in the office today");
+    book("R-HUD", "FREE", "Free until 15:00");
+    book("R-PB1", "BOOKED", "Call - until 10:20");
+    book("R-PB2", "FREE", "Free");
+    book("R-LNG", "FREE", "Free");
+    book("R-KIT", "CLEANING", "Deep clean - until 10:30");
+    const desks = ["BOOKED", "FREE", "BOOKED", "BOOKED", "FREE", "FREE", "BOOKED", "BOOKED", "FREE", "BOOKED", "FREE", "BOOKED", "BOOKED", "FREE", "BOOKED", "CLEANING"];
+    const teams = ["Finance", "Sales", "IT support", "Projects", "HR"];
+    desks.forEach((s, i) => book("D-" + String(i + 1).padStart(2, "0"), s,
+        s === "BOOKED" ? `${teams[i % teams.length]} - ${i % 3 ? "all day" : "until 13:00"}` : s === "CLEANING" ? "Screen being replaced" : "Free all day"));
 }
 
 writeFileSync(new URL("seed.json", import.meta.url), JSON.stringify({ areas, results }, null, 1));

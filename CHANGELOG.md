@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Demo: a fourth plan, `demo/files/office-plan.svg` (file id `OFFICE`): a furnished office floor for desk and room booking, with 16 desks as pins and 7 rooms as areas. `ppt_demo_pkg.reset` loads it from the static file `pinpoint/office-plan.svg`.
+
 ## 1.0.0 (2026-12-13)
 
 - First version: a region plug-in with pins and drawn areas on images and PDFs (PDF.js 6.4.299, loaded on demand).

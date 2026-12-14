@@ -2359,6 +2359,540 @@
    "color": null,
    "icon": null,
    "info": null
+  },
+  {
+   "key": 95,
+   "file": "OFFICE",
+   "code": "R-EXEC",
+   "label": "Executive Office",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      4.285714,
+      11.881188
+     ],
+     [
+      27.142857,
+      39.60396
+     ]
+    ]
+   },
+   "x": 15.714286,
+   "y": 25.742574,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Private office - 1 desk, 2 guests"
+  },
+  {
+   "key": 96,
+   "file": "OFFICE",
+   "code": "R-CONF",
+   "label": "Conference Room",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      71.428571,
+      11.881188
+     ],
+     [
+      95.714286,
+      44.554455
+     ]
+    ]
+   },
+   "x": 83.571429,
+   "y": 28.217822,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "12 seats - screen, whiteboard"
+  },
+  {
+   "key": 97,
+   "file": "OFFICE",
+   "code": "R-PB1",
+   "label": "Phone Booth 1",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      71.428571,
+      44.554455
+     ],
+     [
+      83.571429,
+      60.39604
+     ]
+    ]
+   },
+   "x": 77.5,
+   "y": 52.475248,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "1 seat - calls"
+  },
+  {
+   "key": 98,
+   "file": "OFFICE",
+   "code": "R-PB2",
+   "label": "Phone Booth 2",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      83.571429,
+      44.554455
+     ],
+     [
+      95.714286,
+      60.39604
+     ]
+    ]
+   },
+   "x": 89.642857,
+   "y": 52.475248,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "1 seat - calls"
+  },
+  {
+   "key": 99,
+   "file": "OFFICE",
+   "code": "R-KIT",
+   "label": "Kitchen",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      4.285714,
+      39.60396
+     ],
+     [
+      27.142857,
+      67.326733
+     ]
+    ]
+   },
+   "x": 15.714286,
+   "y": 53.465347,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "Kitchen and coffee bar"
+  },
+  {
+   "key": 100,
+   "file": "OFFICE",
+   "code": "R-LNG",
+   "label": "Lounge",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      4.285714,
+      67.326733
+     ],
+     [
+      27.142857,
+      97.029703
+     ]
+    ]
+   },
+   "x": 15.714286,
+   "y": 82.178218,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "8 seats - informal"
+  },
+  {
+   "key": 101,
+   "file": "OFFICE",
+   "code": "R-HUD",
+   "label": "Huddle Room",
+   "parent": null,
+   "shape": {
+    "type": "rect",
+    "points": [
+     [
+      58.571429,
+      70.29703
+     ],
+     [
+      77.857143,
+      97.029703
+     ]
+    ]
+   },
+   "x": 68.214286,
+   "y": 83.663366,
+   "page": 1,
+   "color": null,
+   "icon": null,
+   "info": "4 seats - screen"
+  },
+  {
+   "key": 102,
+   "file": "OFFICE",
+   "code": "D-01",
+   "label": "Desk 01",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      36,
+      23.663366
+     ]
+    ]
+   },
+   "x": 36,
+   "y": 23.663366,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 103,
+   "file": "OFFICE",
+   "code": "D-02",
+   "label": "Desk 02",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      41.857143,
+      23.663366
+     ]
+    ]
+   },
+   "x": 41.857143,
+   "y": 23.663366,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 104,
+   "file": "OFFICE",
+   "code": "D-03",
+   "label": "Desk 03",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      36,
+      28.811881
+     ]
+    ]
+   },
+   "x": 36,
+   "y": 28.811881,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 105,
+   "file": "OFFICE",
+   "code": "D-04",
+   "label": "Desk 04",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      41.857143,
+      28.811881
+     ]
+    ]
+   },
+   "x": 41.857143,
+   "y": 28.811881,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Standing desk - 2 screens"
+  },
+  {
+   "key": 106,
+   "file": "OFFICE",
+   "code": "D-05",
+   "label": "Desk 05",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      56.714286,
+      23.663366
+     ]
+    ]
+   },
+   "x": 56.714286,
+   "y": 23.663366,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 107,
+   "file": "OFFICE",
+   "code": "D-06",
+   "label": "Desk 06",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      62.571429,
+      23.663366
+     ]
+    ]
+   },
+   "x": 62.571429,
+   "y": 23.663366,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 108,
+   "file": "OFFICE",
+   "code": "D-07",
+   "label": "Desk 07",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      56.714286,
+      28.811881
+     ]
+    ]
+   },
+   "x": 56.714286,
+   "y": 28.811881,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 109,
+   "file": "OFFICE",
+   "code": "D-08",
+   "label": "Desk 08",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      62.571429,
+      28.811881
+     ]
+    ]
+   },
+   "x": 62.571429,
+   "y": 28.811881,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Standing desk - 2 screens"
+  },
+  {
+   "key": 110,
+   "file": "OFFICE",
+   "code": "D-09",
+   "label": "Desk 09",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      36,
+      45.445545
+     ]
+    ]
+   },
+   "x": 36,
+   "y": 45.445545,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 111,
+   "file": "OFFICE",
+   "code": "D-10",
+   "label": "Desk 10",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      41.857143,
+      45.445545
+     ]
+    ]
+   },
+   "x": 41.857143,
+   "y": 45.445545,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 112,
+   "file": "OFFICE",
+   "code": "D-11",
+   "label": "Desk 11",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      36,
+      50.594059
+     ]
+    ]
+   },
+   "x": 36,
+   "y": 50.594059,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 113,
+   "file": "OFFICE",
+   "code": "D-12",
+   "label": "Desk 12",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      41.857143,
+      50.594059
+     ]
+    ]
+   },
+   "x": 41.857143,
+   "y": 50.594059,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Standing desk - 2 screens"
+  },
+  {
+   "key": 114,
+   "file": "OFFICE",
+   "code": "D-13",
+   "label": "Desk 13",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      56.714286,
+      45.445545
+     ]
+    ]
+   },
+   "x": 56.714286,
+   "y": 45.445545,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 115,
+   "file": "OFFICE",
+   "code": "D-14",
+   "label": "Desk 14",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      62.571429,
+      45.445545
+     ]
+    ]
+   },
+   "x": 62.571429,
+   "y": 45.445545,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 116,
+   "file": "OFFICE",
+   "code": "D-15",
+   "label": "Desk 15",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      56.714286,
+      50.594059
+     ]
+    ]
+   },
+   "x": 56.714286,
+   "y": 50.594059,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Hot desk - 2 screens"
+  },
+  {
+   "key": 117,
+   "file": "OFFICE",
+   "code": "D-16",
+   "label": "Desk 16",
+   "parent": null,
+   "shape": {
+    "type": "pin",
+    "points": [
+     [
+      62.571429,
+      50.594059
+     ]
+    ]
+   },
+   "x": 62.571429,
+   "y": 50.594059,
+   "page": 1,
+   "color": null,
+   "icon": "DOT",
+   "info": "Standing desk - 2 screens"
   }
  ],
  "results": [
@@ -2888,6 +3422,190 @@
    "code": "F-MG1",
    "status": "OCCUPIED",
    "details": "In office",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-CONF",
+   "status": "BOOKED",
+   "details": "Quarterly review - until 12:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-EXEC",
+   "status": "BOOKED",
+   "details": "Director - in the office today",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-HUD",
+   "status": "FREE",
+   "details": "Free until 15:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-PB1",
+   "status": "BOOKED",
+   "details": "Call - until 10:20",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-PB2",
+   "status": "FREE",
+   "details": "Free",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-LNG",
+   "status": "FREE",
+   "details": "Free",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "R-KIT",
+   "status": "CLEANING",
+   "details": "Deep clean - until 10:30",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-01",
+   "status": "BOOKED",
+   "details": "Finance - until 13:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-02",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-03",
+   "status": "BOOKED",
+   "details": "IT support - all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-04",
+   "status": "BOOKED",
+   "details": "Projects - until 13:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-05",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-06",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-07",
+   "status": "BOOKED",
+   "details": "Sales - until 13:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-08",
+   "status": "BOOKED",
+   "details": "IT support - all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-09",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-10",
+   "status": "BOOKED",
+   "details": "HR - until 13:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-11",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-12",
+   "status": "BOOKED",
+   "details": "Sales - all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-13",
+   "status": "BOOKED",
+   "details": "IT support - until 13:00",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-14",
+   "status": "FREE",
+   "details": "Free all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-15",
+   "status": "BOOKED",
+   "details": "HR - all day",
+   "amount": null
+  },
+  {
+   "file": "OFFICE",
+   "key": null,
+   "code": "D-16",
+   "status": "CLEANING",
+   "details": "Screen being replaced",
    "amount": null
   }
  ]

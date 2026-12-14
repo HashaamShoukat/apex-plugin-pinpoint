@@ -51,7 +51,7 @@ end;
 
 create or replace package ppt_demo_pkg authid definer as
     -- Deletes the demo data and loads it again from the application's static files
-    -- (pinpoint/car.svg, pinpoint/site-plan.svg, pinpoint/floor-plan.pdf, pinpoint/seed.json).
+    -- (pinpoint/car.svg, pinpoint/site-plan.svg, pinpoint/floor-plan.pdf, pinpoint/office-plan.svg, pinpoint/seed.json).
     procedure reset ( p_app_id in number default null );
 end ppt_demo_pkg;
 /
@@ -86,12 +86,13 @@ create or replace package body ppt_demo_pkg as
         l_par  number;
     begin
         -- only the shipped demo files; other rows (your own test files) stay
-        delete from ppt_demo_results where file_id in ('CAR', 'SITE', 'FLOOR');
-        delete from ppt_demo_areas where file_id in ('CAR', 'SITE', 'FLOOR');
-        delete from ppt_demo_files where file_id in ('CAR', 'SITE', 'FLOOR');
+        delete from ppt_demo_results where file_id in ('CAR', 'SITE', 'FLOOR', 'OFFICE');
+        delete from ppt_demo_areas where file_id in ('CAR', 'SITE', 'FLOOR', 'OFFICE');
+        delete from ppt_demo_files where file_id in ('CAR', 'SITE', 'FLOOR', 'OFFICE');
         add_file(l_app, 'CAR', 'Vehicle inspection diagram', 'car.svg', 'image/svg+xml');
         add_file(l_app, 'SITE', 'Palm Grove Residences - site plan', 'site-plan.svg', 'image/svg+xml');
         add_file(l_app, 'FLOOR', 'Harbour Point Offices - floor plan', 'floor-plan.pdf', 'application/pdf');
+        add_file(l_app, 'OFFICE', 'Cedar Court Offices - level 3', 'office-plan.svg', 'image/svg+xml');
         l_seed := app_file(l_app, 'pinpoint/seed.json');
         -- parents come before their children in the seed
         for r in (select * from json_table(l_seed format json, '$.areas[*]' columns (

@@ -18,6 +18,10 @@ Requires APEX 26.1 or later. The texts are English and can be changed with the I
 
 ## Screenshots
 
+**Desk and room booking:** a furnished office plan (SVG). Desks are pins, rooms are drawn areas, and both are coloured by today's bookings.
+
+![Office floor plan: desks as pins and rooms as areas, coloured by booked, free and cleaning, with a tooltip on the conference room](docs/images/office-plan.png)
+
 | Vehicle damage: drawn panels with sub-areas (handles, mirrors), coloured by the worst damage of a claim | A two-page PDF floor plan, coloured by today's room bookings |
 |---|---|
 | ![Vehicle damage](docs/images/vehicle-damage.png) | ![PDF floor plan](docs/images/floor-plan-pdf.png) |
