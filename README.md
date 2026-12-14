@@ -2,7 +2,7 @@
 
 A region plug-in that puts **pins and drawn areas on any picture or PDF**, such as a site plan, a floor plan, a vehicle diagram or a machine, and colours them by a **status from your own data**: sold units, damaged panels, booked rooms.
 
-![Site plan: every villa is a pin coloured by its sales status, with a tooltip and a legend that counts and filters](docs/images/site-plan.png)
+![Office floor plan: desks as pins and rooms as areas, coloured by booked, free and cleaning, with a tooltip on the conference room](docs/images/office-plan.png)
 
 **[Live demo](https://oracleapex.com/ords/r/hashaam-admin/apex-plugins-by-hbs/pinpoint)** (demo / Demo@2026) · [Install](#install) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/HashaamShoukat/apex-plugin-pinpoint/issues)
 
@@ -18,9 +18,9 @@ Requires APEX 26.1 or later. The texts are English and can be changed with the I
 
 ## Screenshots
 
-**Desk and room booking:** a furnished office plan (SVG). Desks are pins, rooms are drawn areas, and both are coloured by today's bookings.
+**Site plan:** every villa is a pin coloured by its sales status, with a tooltip and a legend that counts and filters.
 
-![Office floor plan: desks as pins and rooms as areas, coloured by booked, free and cleaning, with a tooltip on the conference room](docs/images/office-plan.png)
+![Site plan: every villa is a pin coloured by its sales status, with a tooltip and a legend that counts and filters](docs/images/site-plan.png)
 
 | Vehicle damage: drawn panels with sub-areas (handles, mirrors), coloured by the worst damage of a claim | A two-page PDF floor plan, coloured by today's room bookings |
 |---|---|
